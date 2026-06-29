@@ -1,0 +1,3711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뉴클락시티 도시개발사업 추진절차 핸드북</title>
+  
+  <style>
+    /* ─── Apple Premium Design System & CSS Variables ─── */
+    @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800&family=SF+Pro+Text:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --bg: #f5f5f7;              /* Apple Light Gray (canvas-parchment) */
+      --card-solid: #ffffff;
+      --border: rgba(0, 0, 0, 0.08); /* Apple Thin Border */
+      --text-main: #1d1d1f;       /* Apple Deep Black/Charcoal */
+      --text-muted: #86868b;      /* Apple Gray */
+      
+      /* Apple Action Blue Accent */
+      --primary: #0066cc;
+      --primary-hover: #0059b3;
+      --primary-glow: rgba(0, 102, 204, 0.08);
+
+      /* Theme colors for division badges */
+      --color-domestic: #0066cc;
+      --color-local: #34c759;
+      --color-core: #ff9500;
+      
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 96px 0 80px 0; /* height of global nav (44px) + sub-nav (52px) */
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
+    }
+
+    /* ─── Apple Global Nav ─── */
+    .global-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      background: rgba(29, 29, 31, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .global-nav-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #f5f5f7;
+      letter-spacing: -0.12px;
+    }
+
+    /* ─── Apple Sticky Sub-nav ─── */
+    .sub-nav-sticky {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      width: 100%;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sub-nav-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sub-nav-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    /* ─── Apple Section Tiles (Alternating Canvases) ─── */
+    .section-tile {
+      width: 100%;
+      padding: 64px 0 80px;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tile.parchment {
+      background-color: var(--bg);
+    }
+
+    .section-tile.white {
+      background-color: #ffffff;
+    }
+
+    .section-tile-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 24px;
+    }
+
+    /* ─── Header Hero Intro ─── */
+    .hero-intro {
+      text-align: center;
+      padding: 40px 0 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── iOS Style Segmented Control (View Tab Switcher) ─── */
+    .controls-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      position: relative;
+      display: inline-flex;
+      background: rgba(120, 120, 128, 0.08);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+      align-items: center;
+    }
+    
+    .filter-slider {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 7px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: 1;
+    }
+    
+    .tab-btn {
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #515154;
+      cursor: pointer;
+      transition: color 0.25s ease;
+      z-index: 2;
+    }
+    
+    .tab-btn.active {
+      color: #000000;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* ─── Modern Search Bar ─── */
+    .search-container {
+      position: relative;
+      min-width: 240px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 8px;
+      padding: 5px 10px 5px 28px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+      height: 28px;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    
+    mark.search-highlight {
+      background: rgba(255, 235, 59, 0.35);
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 13px;
+      height: 13px;
+      stroke: var(--text-muted);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* ─── Premium Spec Table ─── */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .apple-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+      min-width: 1000px;
+    }
+
+    .apple-table th {
+      background: #f5f5f7;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .apple-table tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .apple-table tbody tr:hover {
+      background: rgba(0, 102, 204, 0.015);
+      cursor: pointer;
+    }
+
+    .apple-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .apple-table td {
+      padding: 18px;
+      vertical-align: top;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    
+    .apple-table td:nth-child(2) {
+      font-size: 0.82rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    /* Category Badges */
+    .phase-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      letter-spacing: -0.01em;
+    }
+
+    .phase-badge.phase-1 { color: #0071e3; background: rgba(0, 113, 227, 0.05); border: 1px solid rgba(0, 113, 227, 0.14); }
+    .phase-badge.phase-2 { color: #1d7b32; background: rgba(52, 199, 89, 0.05); border: 1px solid rgba(52, 199, 89, 0.14); }
+    .phase-badge.phase-3 { color: #b25900; background: rgba(255, 149, 0, 0.05); border: 1px solid rgba(255, 149, 0, 0.14); }
+    .phase-badge.phase-4 { color: #5856d6; background: rgba(88, 86, 214, 0.05); border: 1px solid rgba(88, 86, 214, 0.14); }
+    .phase-badge.phase-5 { color: #ff2d55; background: rgba(255, 45, 85, 0.05); border: 1px solid rgba(255, 45, 85, 0.14); }
+    .phase-badge.phase-6 { color: #af52de; background: rgba(175, 82, 222, 0.05); border: 1px solid rgba(175, 82, 222, 0.14); }
+    .phase-badge.phase-7 { color: #00708f; background: rgba(90, 200, 250, 0.06); border: 1px solid rgba(90, 200, 250, 0.16); }
+    .phase-badge.phase-8 { color: #636366; background: rgba(142, 142, 147, 0.05); border: 1px solid rgba(142, 142, 147, 0.14); }
+
+    /* Tags styling */
+    .bullet-list {
+      list-style: none;
+    }
+    
+    .bullet-list li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 6px;
+    }
+
+    .bullet-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .tag-law {
+      font-size: 0.8rem;
+      color: #6e6e73;
+      font-weight: 500;
+      background: #f5f5f7;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 6px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .tag-law:hover {
+      background: #86868b;
+      color: #ffffff;
+    }
+
+    .law-tooltip-box {
+      visibility: hidden;
+      width: 320px;
+      background-color: rgba(30, 30, 30, 0.98);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      text-align: left;
+      border-radius: 12px;
+      padding: 12px 16px;
+      position: absolute;
+      z-index: 100;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0;
+      transition: opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      font-weight: 400;
+      pointer-events: none;
+      white-space: pre-wrap;
+    }
+    
+    .tag-law:hover .law-tooltip-box {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tag-duration {
+      font-weight: 700;
+      color: #6e6e73; /* Apple Gray */
+      font-size: 0.85rem;
+    }
+
+    .star-core {
+      color: var(--color-core);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    /* ─── Detail Drawer Modal ─── */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -760px;
+      width: 760px;
+      height: 100%;
+      background: #ffffff;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+      z-index: 1001;
+      transition: right 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      border-left: 1px solid var(--border);
+      padding: 40px 32px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-input, .drawer-textarea, .drawer-select {
+      width: 100%;
+      background: #f5f5f7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+      margin-top: 4px;
+    }
+    .drawer-input:focus, .drawer-textarea:focus, .drawer-select:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .drawer-textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .drawer-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .drawer-section {
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding-bottom: 18px;
+    }
+
+    .drawer-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .drawer-section-body {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .sub-nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .sub-nav-link:hover {
+      color: var(--primary);
+    }
+    .sub-nav-link.active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: 2px solid var(--primary);
+    }
+    
+    .main-view {
+      display: none;
+    }
+    .main-view.active {
+      display: block;
+    }
+    
+    #view-law-library {
+      display: none;
+    }
+    #view-law-library.active {
+      display: block;
+    }
+
+    /* Premium Info Sidebar */
+    .info-sidebar-btn {
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #515154;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+    }
+    .info-sidebar-btn:hover {
+      background: rgba(0, 0, 0, 0.03);
+      color: var(--text-main);
+      transform: translateX(2px);
+    }
+    .info-sidebar-btn.active {
+      background: rgba(0, 102, 204, 0.08);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    /* Unified Gray Icon Tile wrapper */
+    .info-icon-tile {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.04);
+      transition: all 0.2s;
+    }
+    .info-sidebar-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: #86868b;
+      stroke-width: 2.3;
+      fill: none;
+      transition: all 0.2s;
+    }
+    
+    .info-sidebar-btn:hover .info-icon-tile {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .info-sidebar-btn:hover svg {
+      stroke: var(--text-main);
+    }
+    
+    .info-sidebar-btn.active .info-icon-tile {
+      background: rgba(0, 102, 204, 0.12);
+      transform: scale(1.05);
+    }
+    .info-sidebar-btn.active svg {
+      stroke: var(--primary);
+    }
+    
+    /* Edit Mode styles */
+    .edit-only {
+      display: none !important;
+    }
+    body.edit-mode-active .edit-only {
+      display: inline-flex !important;
+    }
+
+    /* Editable title/description in edit mode */
+    body.edit-mode-active #handbook-title[contenteditable="true"],
+    body.edit-mode-active #handbook-description[contenteditable="true"],
+    body.edit-mode-active #law-title[contenteditable="true"],
+    body.edit-mode-active #law-description[contenteditable="true"],
+    body.edit-mode-active #info-title[contenteditable="true"],
+    body.edit-mode-active #info-description[contenteditable="true"] {
+      outline: 1.5px dashed var(--primary);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(0, 102, 204, 0.02);
+      transition: all 0.2s;
+    }
+    body.edit-mode-active #handbook-title[contenteditable="true"]:focus,
+    body.edit-mode-active #handbook-description[contenteditable="true"]:focus,
+    body.edit-mode-active #law-title[contenteditable="true"]:focus,
+    body.edit-mode-active #law-description[contenteditable="true"]:focus,
+    body.edit-mode-active #info-title[contenteditable="true"]:focus,
+    body.edit-mode-active #info-description[contenteditable="true"]:focus {
+      outline: 2px solid var(--primary);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Apple Global Nav -->
+<nav class="global-nav">
+  <div class="global-nav-content">
+    <span style="font-weight: 600; letter-spacing: 0.5px;">뉴클락시티 도시개발사업 추진절차 핸드북</span>
+  </div>
+</nav>
+
+<!-- Apple Sticky Sub-nav -->
+<div class="sub-nav-sticky">
+  <div class="sub-nav-content">
+    <div>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <a href="javascript:void(0)" id="nav-btn-info" class="sub-nav-link" onclick="switchView('info')">사업 소개</a>
+        <a href="javascript:void(0)" id="nav-btn-procedure" class="sub-nav-link active" onclick="switchView('procedure')">추진절차 관리</a>
+        <a href="javascript:void(0)" id="nav-btn-law" class="sub-nav-link" onclick="switchView('law')">법령·규정 조문집</a>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <!-- 저장 버튼 -->
+      <button onclick="exportAsHTML()" title="현재 데이터를 HTML 파일로 저장" style="display:inline-flex;align-items:center;gap:4px;padding:0 8px;height:24px;border-radius:12px;border:1px solid rgba(0,102,204,0.18);background:rgba(0,102,204,0.05);color:var(--primary);font-size:0.72rem;font-weight:600;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.5;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        HTML 저장
+      </button>
+      <!-- 백업(JSON) 버튼 -->
+      <button onclick="exportAsJSON()" title="JSON 백업 파일로 저장" style="display:inline-flex;align-items:center;gap:4px;padding:0 8px;height:24px;border-radius:12px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#515154;font-size:0.72rem;font-weight:500;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.5;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h3M15 12h3M15 15h3"/></svg>
+        JSON 백업
+      </button>
+      <!-- 불러오기 버튼 -->
+      <button onclick="document.getElementById('import-file-input').click()" title="HTML 또는 JSON 파일에서 데이터 불러오기" style="display:inline-flex;align-items:center;gap:4px;padding:0 8px;height:24px;border-radius:12px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#515154;font-size:0.72rem;font-weight:500;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.5;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        불러오기
+      </button>
+      <input type="file" id="import-file-input" accept=".html,.json" style="display:none;" onchange="importFromFile(this)">
+      <!-- 편집 모드 토글 버튼 -->
+      <button id="toggle-edit-mode-btn" onclick="toggleEditMode()" title="추진절차 및 법령 편집 활성화" style="display:inline-flex;align-items:center;gap:4px;padding:0 8px;height:24px;border-radius:12px;border:1px solid rgba(0,0,0,0.1);background:#fff;color:#515154;font-size:0.72rem;font-weight:500;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+        <svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.5;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>편집 활성화</span>
+      </button>
+      <!-- 단계 수 배지 -->
+      <div id="row-count-badge" style="font-size:0.7rem;font-weight:500;color:#86868b;background:rgba(0,0,0,0.03);padding:0 8px;height:24px;border-radius:12px;border:1px solid rgba(0,0,0,0.05);display:inline-flex;align-items:center;cursor:pointer;" title="클릭 시 오리지널 데이터로 초기화">
+        총 33단계 구성
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  
+  <!-- [VIEW 0] 사업 소개 뷰 -->
+  <div id="view-info" class="main-view">
+    <!-- 헤더 인트로 세션 (White Tile) -->
+    <section class="section-tile white">
+      <div class="section-tile-content">
+        <div class="hero-intro">
+          <h2 class="hero-title" id="info-title">필리핀 뉴클락시티 스마트그린 도시개발사업</h2>
+          <p class="hero-description" id="info-description">
+            필리핀의 천혜 자연환경에 K-water의 수자원 기술 노하우를 접목하고, 첨단 산업(AI/지식산업) 및 선진 의료 허브를 구축하여 직주락(Live-Play-Work)의 가치를 실현하는 물순환 친환경 도시개발 계획 개요입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 용지별 계획 상세 카드 세션 (Parchment Tile) -->
+    <section class="section-tile parchment" style="padding-top: 40px;">
+      <div class="section-tile-content">
+        <!-- 2단 레이아웃 (좌측: 사업소개 분류 목록 / 우측: 큼직한 계획 상세 및 이미지 가이드) -->
+        <div style="display: flex; gap: 24px; min-height: 500px;">
+          <!-- 좌측 사이드바 -->
+          <div id="info-sidebar" style="width: 280px; flex-shrink: 0; background: rgba(255,255,255,0.7); border-radius: 14px; padding: 16px; border: 1px solid rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 6px; max-height: 600px; overflow-y: auto;">
+            <!-- JS dynamically rendered menu links -->
+          </div>
+
+          <!-- 우측 상세 컨텐츠 영역 -->
+          <div style="flex: 1; background: #ffffff; border-radius: 18px; padding: 32px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 20px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 24px;">
+            <div id="info-detail-container" style="display: flex; flex-direction: column; gap: 20px;">
+              <!-- JS dynamically rendered active info detail -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- [VIEW 1] 추진절차 관리 뷰 -->
+  <div id="view-procedure" class="main-view">
+  <section class="section-tile white">
+    <div class="section-tile-content">
+      <div class="hero-intro">
+        <h2 class="hero-title" id="handbook-title">통합 개발사업 추진 절차</h2>
+        <p class="hero-description" id="handbook-description">
+          BCDA 합작투자(JV) 방식을 적용한 필리핀 뉴클락 도시개발사업의 국내외 추진 절차입니다. 국내 기조실/본사 내부 의사결정과 필리핀 현지 인허가·법규를 종합 수록하여, 실무진의 가독성을 극대화한 Apple 스타일의 핸드북입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- [2] 리스트 테이블 세션 (Parchment Tile) -->
+  <section class="section-tile parchment" style="padding-top: 40px;">
+    <div class="section-tile-content">
+      
+      <!-- 컨트롤 바 -->
+      <div class="controls-wrapper">
+        <div class="filter-tabs">
+          <button class="tab-btn active" id="tab-all" onclick="filterByPhase('all')">전체 절차</button>
+          <!-- 나머지 탭은 renderFilterTabs()가 동적 생성 -->
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button onclick="addNewStep()" style="background-color: #fff; color: #515154; border: 1px solid rgba(0,0,0,0.12); font-size: 0.78rem; padding: 0 10px; height: 28px; border-radius: 8px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.03)'" onmouseout="this.style.backgroundColor='#fff'">
+            <svg viewBox="0 0 24 24" style="width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.5;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            단계 추가
+          </button>
+          <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="handbook-search" class="search-input" placeholder="업무명, 법령, 번호 검색..." oninput="handleSearch(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- 에이프릴 스타일 명세 테이블 -->
+      <div class="table-container">
+        <table class="apple-table" id="handbook-table">
+          <thead>
+            <tr>
+              <th style="width: 120px;">단계구분</th>
+              <th style="width: 220px;">소분류 (추진절차)</th>
+              <th style="width: 320px;">국내 내부 업무 및 관련규정</th>
+              <th style="width: 320px;">외부/필리핀 현지 업무 및 관련법령</th>
+              <th style="width: 100px;">소요기간</th>
+              <th style="width: 130px; text-align: center;">순서 / 관리</th>
+            </tr>
+          </thead>
+          <tbody id="handbook-tbody">
+            <!-- JS dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  </div> <!-- End of view-procedure -->
+
+  <!-- [VIEW 2] 법령·규정 조문집 뷰 -->
+  <div id="view-law-library" class="main-view">
+    <!-- [1] 헤더 인트로 세션 (White Tile) -->
+    <section class="section-tile white">
+      <div class="section-tile-content">
+        <div class="hero-intro">
+          <h2 class="hero-title" id="law-title">법령·규정 조문집</h2>
+          <p class="hero-description" id="law-description">
+            뉴클락시티 도시개발사업 추진 절차와 연계된 K-water 사내 사규 및 국내외 법령조문의 본령 상세 내용을 조회하고 통합 검색할 수 있는 조문 라이브러리입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [2] 조문집 본문 세션 (Parchment Tile) -->
+    <section class="section-tile parchment" style="padding-top: 40px;">
+      <div class="section-tile-content">
+        <!-- 조문집 컨트롤 바 (검색) -->
+        <div class="controls-wrapper">
+          <div style="font-size:1.1rem; font-weight:700; color:var(--text-main);">분야별 법령 및 규정 목록</div>
+          <div class="search-container" style="max-width: 400px; width: 100%;">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="law-search-input" class="search-input" placeholder="조문 내용 및 법령명 검색..." oninput="handleLawSearch(this.value)" />
+          </div>
+        </div>
+
+        <!-- 2단 레이아웃 (좌측: 사이드바 분류 목록 / 우측: 조문 카드 상세) -->
+        <div style="display: flex; gap: 24px; margin-top: 24px; min-height: 500px;">
+          <!-- 좌측 사이드바 -->
+          <div style="width: 280px; flex-shrink: 0; background: rgba(255,255,255,0.7); border-radius: 14px; padding: 16px; border: 1px solid rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 16px; max-height: 700px; overflow-y: auto;">
+            
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 8px 6px; border-bottom: 1px solid rgba(0,0,0,0.06); margin-bottom: 8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase;">K-water 사내 사규</div>
+                <button class="edit-only" onclick="openAddLawModal('internal')" style="border:none; background:transparent; padding:0; cursor:pointer; color:var(--primary); font-size:0.85rem; font-weight:700; display:none; align-items:center;" title="사규 추가">
+                  <svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+              <div id="law-sidebar-internal" style="display: flex; flex-direction: column; gap: 4px;"></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 8px 6px; border-bottom: 1px solid rgba(0,0,0,0.06); margin-bottom: 8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase;">국내 법령</div>
+                <button class="edit-only" onclick="openAddLawModal('domestic')" style="border:none; background:transparent; padding:0; cursor:pointer; color:var(--primary); font-size:0.85rem; font-weight:700; display:none; align-items:center;" title="법령 추가">
+                  <svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+              <div id="law-sidebar-domestic" style="display: flex; flex-direction: column; gap: 4px;"></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 8px 6px; border-bottom: 1px solid rgba(0,0,0,0.06); margin-bottom: 8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase;">필리핀 현지 법령 및 규정</div>
+                <button class="edit-only" onclick="openAddLawModal('local')" style="border:none; background:transparent; padding:0; cursor:pointer; color:var(--primary); font-size:0.85rem; font-weight:700; display:none; align-items:center;" title="현지 법령 추가">
+                  <svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+              <div id="law-sidebar-local" style="display: flex; flex-direction: column; gap: 4px;"></div>
+            </div>
+
+          </div>
+
+          <!-- 우측 조문 상세 카드 영역 -->
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1.5px solid rgba(0,0,0,0.06); padding-bottom: 8px;">
+              <div id="law-category-title" style="font-size: 1.3rem; font-weight: 700; color: var(--primary); margin: 0;">선택된 법령명</div>
+              <button class="edit-only" onclick="openAddArticleModal()" style="display:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:none;background:transparent;color:var(--text-main);opacity:0.4;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.opacity='1';this.style.background='rgba(0,0,0,0.05)';" onmouseout="this.style.opacity='0.4';this.style.background='transparent';" title="조문 추가">
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
+            </div>
+            <div id="law-articles-container" style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- 조문 카드들이 자바스크립트로 동적 생성됨 -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<!-- 법령 조문 팝업 모달 -->
+<div id="law-popup-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); backdrop-filter:blur(4px); z-index:1100; align-items:center; justify-content:center;" onclick="closeLawPopup()">
+  <div style="background:#ffffff; width:90%; max-width:500px; border-radius:16px; padding:24px; box-shadow:0 12px 30px rgba(0,0,0,0.15); display:flex; flex-direction:column; gap:16px; position:relative;" onclick="event.stopPropagation();">
+    <button onclick="closeLawPopup()" style="position:absolute; top:16px; right:16px; border:none; background:none; font-size:1.5rem; color:#86868b; cursor:pointer;">&times;</button>
+    <h3 id="law-popup-title" style="font-size:1.2rem; font-weight:700; color:var(--text-main); margin-top:8px;">법령명</h3>
+    <div id="law-popup-body" style="font-size:0.9rem; line-height:1.6; color:#515154; white-space:pre-wrap; max-height:300px; overflow-y:auto; background:#f5f5f7; padding:16px; border-radius:8px; font-family:inherit;">조문 내용</div>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="tab-btn active" onclick="closeLawPopup()" style="background:var(--primary); color:#ffffff; padding:8px 20px; border-radius:10px; font-weight:600; cursor:pointer; border:none;">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- [MODAL 1] 법령 추가/수정 모달 -->
+<div id="law-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); backdrop-filter:blur(5px); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:16px; padding:28px; width:400px; box-shadow:0 20px 40px rgba(0,0,0,0.15); display:flex; flex-direction:column; gap:16px;">
+    <h3 id="law-modal-title" style="margin:0; font-size:1.15rem; font-weight:700; color:var(--text-main);">법령 추가</h3>
+    
+    <div>
+      <label style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase; letter-spacing: 0.05em;">법령 분류</label>
+      <select id="law-modal-category" class="drawer-select" style="margin-top:4px;">
+        <option value="internal">K-water 사내 사규</option>
+        <option value="domestic">국내 법령</option>
+        <option value="local">필리핀 현지 법령 및 규정</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase; letter-spacing: 0.05em;">법령명</label>
+      <input type="text" id="law-modal-name" class="drawer-input" placeholder="예: 해외사업업무규정" style="margin-top:4px;" />
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button onclick="closeLawModal()" style="padding:8px 16px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#f5f5f7; color:var(--text-main); font-weight:600; cursor:pointer; font-size:0.82rem;">취소</button>
+      <button id="law-modal-save-btn" style="padding:8px 16px; border-radius:8px; border:none; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; font-size:0.82rem;">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- [MODAL 2] 조문 추가/수정 모달 -->
+<div id="article-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); backdrop-filter:blur(5px); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:16px; padding:28px; width:500px; box-shadow:0 20px 40px rgba(0,0,0,0.15); display:flex; flex-direction:column; gap:16px;">
+    <h3 id="article-modal-title" style="margin:0; font-size:1.15rem; font-weight:700; color:var(--text-main);">조문 추가</h3>
+
+    <div>
+      <label style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase; letter-spacing: 0.05em;">조항 (제목)</label>
+      <input type="text" id="article-modal-article" class="drawer-input" placeholder="예: 제5조(정보수집)" style="margin-top:4px;" />
+    </div>
+
+    <div>
+      <label style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase; letter-spacing: 0.05em;">조문 내용</label>
+      <textarea id="article-modal-text" class="drawer-textarea" placeholder="조항의 구체적인 법령 및 규정 내용을 입력하세요." style="margin-top:4px; min-height:150px; font-family:inherit;"></textarea>
+    </div>
+
+    <div>
+      <label style="font-size:0.75rem; font-weight:700; color:#86868b; text-transform:uppercase; letter-spacing: 0.05em;">연계 절차 코드 (쉼표로 구분)</label>
+      <input type="text" id="article-modal-steps" class="drawer-input" placeholder="예: S01, S06" style="margin-top:4px;" />
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button onclick="closeArticleModal()" style="padding:8px 16px; border-radius:8px; border:1px solid rgba(0,0,0,0.1); background:#f5f5f7; color:var(--text-main); font-weight:600; cursor:pointer; font-size:0.82rem;">취소</button>
+      <button id="article-modal-save-btn" style="padding:8px 16px; border-radius:8px; border:none; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; font-size:0.82rem;">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 상세 드로워 모달 -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer-modal">
+  <div style="display: flex; flex-direction: column; height: 100%;">
+    <div class="drawer-header" style="margin-bottom: 16px;">
+      <div>
+        <div class="drawer-title" id="dr-title">추진단계 상세 편집</div>
+        <div id="dr-step-display" style="display: none;"></div>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()">&times;</button>
+    </div>
+    
+    <div class="drawer-content" style="flex: 1; overflow-y: auto; padding-right: 4px;">
+      <input type="hidden" id="edit-dr-step" />
+      
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">단계 구분 (직접 입력 또는 선택)</div>
+        <input type="text" id="dr-phase-input" class="drawer-input" placeholder="단계구분 입력 (예: 사업발굴, 의사결정...)" style="margin-bottom: 6px;" />
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;" id="phase-preset-chips"></div>
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">소분류 (추진단계명)</div>
+        <input type="text" id="dr-category-input" class="drawer-input" placeholder="소분류 입력..." />
+      </div>
+
+      <!-- K-water vs 필리핀 현지 5:5 대비표 레이아웃 -->
+      <div style="display: flex; gap: 16px; margin-bottom: 16px;">
+        <!-- 좌측: K-water 국내 본사 업무 및 규정 -->
+        <div style="flex: 1; padding: 14px; background: rgba(0, 102, 204, 0.015); border: 1px solid rgba(0, 102, 204, 0.06); border-radius: 12px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); border-bottom: 1px solid rgba(0,102,204,0.1); padding-bottom: 6px; margin-bottom: 2px;">K-water 사내 업무 및 규정 (국내)</div>
+          
+          <div class="drawer-section" style="margin-bottom: 0; padding-bottom: 0;">
+            <div class="drawer-section-title">국내 본사 내부 업무</div>
+            <textarea id="dr-dom-task-input" class="drawer-textarea" placeholder="국내 업무 입력..." style="min-height: 80px;"></textarea>
+          </div>
+
+          <div class="drawer-section" style="margin-bottom: 0; padding-bottom: 0;">
+            <div class="drawer-section-title">국내 관련 법령 및 사규</div>
+            <input type="text" id="dr-dom-law-input" class="drawer-input" placeholder="국내 규정 입력..." />
+          </div>
+
+          <div class="drawer-section" style="margin-bottom: 0; padding-bottom: 0; border: none;">
+            <div class="drawer-section-title" style="color: var(--primary); font-weight: 700;">국내 본령 조문 내용</div>
+            <textarea id="dr-dom-law-text-input" class="drawer-textarea" style="min-height: 120px; font-size: 0.82rem; background: #f9f9fb;" placeholder="국내 본령 조문 내용..."></textarea>
+          </div>
+        </div>
+
+        <!-- 우측: 필리핀 현지 업무 및 관련 법령 -->
+        <div style="flex: 1; padding: 14px; background: rgba(52, 199, 89, 0.015); border: 1px solid rgba(52, 199, 89, 0.06); border-radius: 12px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: #1d7b32; border-bottom: 1px solid rgba(52,199,89,0.1); padding-bottom: 6px; margin-bottom: 2px;">필리핀 현지 업무 및 관련 법령 (현지)</div>
+          
+          <div class="drawer-section" style="margin-bottom: 0; padding-bottom: 0;">
+            <div class="drawer-section-title">외부 / 필리핀 현지 업무</div>
+            <textarea id="dr-loc-task-input" class="drawer-textarea" placeholder="현지 업무 입력..." style="min-height: 80px;"></textarea>
+          </div>
+
+          <div class="drawer-section" style="margin-bottom: 0; padding-bottom: 0;">
+            <div class="drawer-section-title">필리핀 관련 법령 및 규정</div>
+            <input type="text" id="dr-loc-law-input" class="drawer-input" placeholder="현지 법령 입력..." />
+          </div>
+
+          <div class="drawer-section" style="margin-bottom: 0; padding-bottom: 0; border: none;">
+            <div class="drawer-section-title" style="color: #1d7b32; font-weight: 700;">필리핀 본령 조문 내용</div>
+            <textarea id="dr-loc-law-text-input" class="drawer-textarea" style="min-height: 120px; font-size: 0.82rem; background: #f9f9fb;" placeholder="필리핀 본령 조문 내용..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section" style="margin-bottom: 16px; padding-bottom: 12px;">
+        <div class="drawer-section-title">추정 소요기간</div>
+        <input type="text" id="dr-duration-input" class="drawer-input" placeholder="소요기간 입력 (예: 1~2개월)..." />
+      </div>
+
+      <div class="drawer-section" style="border: none; margin-bottom: 16px; padding-bottom: 12px;">
+        <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; user-select: none;">
+          <input type="checkbox" id="dr-iscore-input" style="width: 16px; height: 16px; margin: 0;" />
+          ★ 핵심의사결정 과업으로 설정 (★CP)
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer-footer" style="display: flex; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.08); margin-top: 16px;">
+      <button class="btn-pill" onclick="closeDrawer()" style="background: rgba(120, 120, 128, 0.1); color: var(--text-main); flex: 1;">취소</button>
+      <button class="btn-pill" id="btn-drawer-delete" onclick="deleteDrawerRow()" style="background: rgba(255, 59, 48, 0.08); color: #ff3b30; flex: 1;">삭제</button>
+      <button class="btn-pill" onclick="saveDrawerEdit()" style="background: var(--primary); color: #fff; flex: 1;">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* DATA_TIMESTAMP_START */
+  const lastSavedTimestamp = "20260629_200500";
+  /* DATA_TIMESTAMP_END */
+
+  // Cache-busting / version sync: overwrite local cache if this file has a newer or different timestamp
+  const localSavedTimestamp = localStorage.getItem('ncc_last_saved_timestamp');
+  if (localSavedTimestamp !== lastSavedTimestamp) {
+    localStorage.removeItem('ncc_handbook_data_apple_v6');
+    localStorage.removeItem('ncc_law_database_v1');
+    localStorage.removeItem('ncc_info_data_v1');
+    localStorage.removeItem('ncc_handbook_title');
+    localStorage.removeItem('ncc_handbook_desc');
+    localStorage.removeItem('ncc_law_title');
+    localStorage.removeItem('ncc_law_desc');
+    localStorage.removeItem('ncc_info_title');
+    localStorage.removeItem('ncc_info_description');
+    localStorage.setItem('ncc_last_saved_timestamp', lastSavedTimestamp);
+  }
+
+  // ─── Dataset Transcribed from User Uploaded Screenshot ───
+  /* DATA_HANDBOOK_START */
+  let handbookData = [
+    {
+        "phase": "사업발굴",
+        "step": "S01",
+        "category": "사업발굴",
+        "domTask": "사업정보 수집·보고, NDA 체결",
+        "domLaw": "해외사업 §5(정보수집)",
+        "domLawText": "제5조(정보수집) 해외사업주관부서장은 해외사업의 성공적 추진을 위하여 국내·외 공관 등 유관기관, 그 밖의 다양한 경로를 통하여 사업추진 관련 정보를 수집할 수 있다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1~2개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업발굴",
+        "step": "S02",
+        "category": "사업성 기초조사",
+        "domTask": "투자·경제·재무·기술 기초조사",
+        "domLaw": "해외사업 §6(추진계획 수립), §16(현지조사)",
+        "domLawText": "제6조(해외사업 추진계획의 수립) ① 해외사업주무부서장은 「전략경영규정」에 따른 경영목표 달성을 위하여 중장기 전략경영계획과 연계하여 해외사업 추진계획을 수립할 수 있다. <개정 2026.06.01.> ② 제1항에 따라 수립된 해외사업 추진계획은 매 2년마다 수정·보완함을 원칙으로 하며, 필요시에는 수시로 시행할 수 있다. <개정 2026.06.01.> [제목개정 2026.06.01.]\n\n제16조(현지조사) ① 해외사업주관부서장은 제5조에 따라 수집된 정보 등의 확인, 추가적인 자료입수 및 사업타당성 검토 등을 위하여 현지조사를 할 수 있다. ② 제1항의 현지조사 시 현지국가의 법률 및 현황 등에 대한 분석을 위하여 필요한 경우 현지국가의 사정에 정통한 국내 또는 현지법인 등과 동행조사를 할 수 있다. ③ 해외사업주관부서장은 제1항의 현지조사 시 필요에 따라 관련 부서와 동행하여 조사할 수 있다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "2~3개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업발굴",
+        "step": "S03",
+        "category": "사업 선정",
+        "domTask": "해외사업 선정위원회 → 사업선정",
+        "domLaw": "해외사업 §20(해외사업 선정위원회 심의), §11(전문인력 확보)",
+        "domLawText": "제20조(해외사업 선정위원회 심의) ① 해외사업주관부서장은 제19조에 따라 수립한 사업계획에 대해 「해외사업리스크 관리기준」에 따른 해외사업 선정위원회 심의를 받아야 한다. ② 해외사업주무부서장은 제1항에 따른 해외사업 선정위원회 심의 전 사업·재무 등 검토가 필요하다고 판단되는 경우 실무반을 구성하여 사전검토를 수행하도록 할 수 있으며, 실무반 구성·운영에 관련된 세부사항은 사장이 따로 정한다. ③ 해외사업주관부서장은 공적개발원조사업을 제1항의 해외사업 선정위원회에 부의하려는 경우 「직제규정 시행세칙」 제4조의 공적개발원조사업을 총괄하는 부서장의 확인을 받은 후 부의하여야 한다. 이 경우 부의대상 공적개발원조사업의 선정에 관한 세부사항은 사장이 따로 정한다. ④ 제1항의 해외사업선정위원회 심의를 통과한 후 1년이 경과한 후에도 타당성조사(Feasibility Study) 또는 공동개발협정(JDA) 체결 등 사업 착수가 되지 않은 사업을 시행하고자 하는 경우, 해외사업주관부서장은 내·외부 여건 변화를 반영하여 사업계획을 재수립하고 그 계획을 해외사업 선정위원회에 부의하여야 한다. 단, 경미한 변경의 경우 해외사업관리위원회 보고로 갈음할 수 있다.\n\n제11조(해외사업 전문인력의 확보) ① 해외사업주무부서장은 지속적인 해외사업추진을 위하여 인사부서장과 협의하여 해외사업 전문 인력군의 구성 및 관리를 위해 노력하여야 한다. ② 해외사업주무부서장은 교육부서장과 협의하여 제1항에 따른 해외사업 전문 인력군의 역량개발을 위해 노력하여야 한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S04",
+        "category": "사업수행 총괄방침",
+        "domTask": "전담팀(TF), PM선정, 컨소시엄, EPC/O&M 계획 등",
+        "domLaw": "해외사업 §19(사업전담팀 구성), §24(컨소시엄 구성)",
+        "domLawText": "제19조(사업계획의 수립 및 사업전담팀의 구성) ① 해외사업주관부서장은 신규 해외사업을 추진하려는 경우 사업계획을 수립하여야 한다. ② 해외사업주관부서장은 제1항의 사업계획 수립 등 신규 사업 추진을 위해 필요한 경우 해외사업주관부서 직원을 PM, 해외사업주관부서 및 관련부서 직원을 팀원으로 하는 사업전담팀을 구성하여 운영할 수 있다. ③ 해외사업주관부서장은 제1항의 사업계획 수립 시 다음 각 호의 사항을 고려하여야 한다. 1. 정부정책지원사업: 예산을 지원하는 중앙행정기관, 지자체, 기관 등과 협의하여 사업계획을 수립 2. 공적개발원조사업: 예산을 지원하는 기관의 전략 및 방침, 수원국의 국가협력전략, 「국제개발 협력기본법」 제11조 및 제14조를 고려하여 사업계획을 수립\n\n제24조(컨소시엄의 구성) ① 해외사업주관부서장은 사업실적, 기술, 재정능력, 환경사회 관리 능력 등 성공적인 사업수행을 위해 필요한 자격을 갖추고, 사업의 성격·규모 등에 적합한 파트너를 선정하기 위하여 다음 각 호의 어느 하나에 해당되는 국내·외 업체와 컨소시엄, 합작회사 등(이하 \"컨소시엄등\"이라 한다)을 구성할 수 있으며, 파트너 선정을 위한 세부평가기준은 사장이 따로 정한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1~2개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S05",
+        "category": "예비투자심사",
+        "domTask": "예비투자심사 (총사업비 50억 & 자체재원 30억↑)",
+        "domLaw": "투심규정 §3①1호(심사대상), §4(심사의 종류), §5②(예비심사 시기)",
+        "domLawText": "제3조(심사대상) ① 투자심사(이하 \"심사\"라 한다)의 대상 사업(복합사업을 포함한다)은 다음 각 호와 같다. 1. 총사업비가 50억원 이상이며 자체 재원 부담금액이 30억원 이상인 투자사업 <개정 2025.12.31.>\n\n제4조(심사의 종류) 심사의 종류는 다음 각 호와 같다. 1. 예비심사: 「건설기술진흥법 시행령」 제68조에 따른 기본구상 또는 이에 준하는 사업추진방침 수립 이후부터 본심사 전까지 사업의 타당성 검증 및 구체화 등을 위해 필요한 모든 업무 및 비용 지출(설계용역 등)에 대한 심사 <개정 2025.12.31.>\n\n제5조(심사요청) ② 예비심사는 「건설기술진흥법 시행령」 제68조에 따른 기본구상 또는 이에 준하는 사업추진방침 수립 직후에 실시하는 것을 원칙으로 하되, 해외사업은 「해외사업업무규정」 제3장의 절차가 재무적 부담, 책임을 수반할 경우 「해외사업리스크관리기준」 제19조제6항 각 호의 단계 전에 실시하여야 한다. 다만, 해당 단계 전 사업 관련 재무적 부담 또는 책임이 있는 협약을 체결하려는 경우 체결 이전에 실시하여야 한다. <개정 2025.12.31.>",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1~2개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S06",
+        "category": "사업개발권 확보",
+        "domTask": "방침결정 14일 전 법무관리시스템 협약검토 의뢰, 협상항목 사전 확정 후 BCDA 협상",
+        "domLaw": "협약및법률 §5(협약검토), 해외사업 §25②(협상항목 사전 확정), §25(협약 및 계약의 체결)",
+        "domLawText": "제5조(협약검토) ① 의뢰부서장은 외부기관과 협약을 체결하려는 경우에는 법률부서장과 미리 협의 후 협약체결 방침결정 예정일 14일 전까지 법무통합정보시스템을 통해 법률부서장에게 협약검토를 요청하여야 한다. <개정 2025.12.22.>\n\n제25조(협약 및 계약의 체결) ① 해외사업주관부서장은 협약 또는 계약을 체결하고자 하는 경우 계약조건 등 법률적 사항을 면밀히 검토한 후 「협약 및 법률자문 처리규정」에서 정한 바에 따라 법률부서장에게 협약 검토를 요청해야 한다. ② 해외사업주관부서장은 협상이 필요한 경우 사전에 협상항목을 정하여 협상에 임하여야 한다.",
+        "locTask": "BCDA 사업개발 MOU 협상·체결",
+        "locLaw": "BCDA Charter(RA 7227) §4·§5(h)·§16, BCDA 임대가이드라인(임차 50+25), RA 11966 PPP Code §4(Unsolicited Proposal)",
+        "locLawText": "[RA 7227 BCDA Charter]\nSec.4 BCDA는 Clark·Subic 등 구 미군기지 부지를 개발·관리한다. Sec.5(h) BCDA는 부동산을 취득·보유·관리·임대(lease)할 권한이 있다. Sec.16은 BCDA가 필리핀 회사법에 따라 자회사(CDC 등)를 설립할 수 있도록 규정한다. ※ 토지 임차기간 '50년 + 갱신 25년(최대 75년)' 한도는 RA 7227 본문이 아니라 BCDA의 「부동산 매각·임대 가이드라인」 및 RA 7652(Investors' Lease Act)에 근거함(출처 정정).\n\n[RA 11966 PPP Code Sec.4 / Sec.11]\nSec.4 Unsolicited Proposal은 실시기관의 공모 없이 민간이 제출하는 제안이며 종전 BOT Law의 \"신기술\" 요건이 삭제되었다.",
+        "duration": "2~3개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S07",
+        "category": "자문사 선정",
+        "domTask": "재무/법률/회계/세무/기술 자문 (자문료 2천만 원 초과 시 지명경쟁)",
+        "domLaw": "협약및법률 §9(사외 법률자문 계약의 체결), 해외사업 §18(용역 및 자문)",
+        "domLawText": "제9조(사외 법률자문 계약의 체결 등) ① 사외전문가에게 법률자문을 의뢰할 경우 자문료는 건당 300만원(부가가치세 별도) 이하로 정하여야 한다. ② 다음 각 호의 중요 사외 법률자문은 지명경쟁의 방법으로 자문계약을 체결하여야 한다. 1. 자문료가 2천만원(부가가치세 제외)을 초과할 것으로 추정되는 법률자문 <개정 2024.08.12.>\n\n제18조(용역 및 자문) ① 해외사업주관부서장은 해외사업주무부서장, 기획예산부서장 및 계약회계부서장과 협의하여 해외사업 업무추진에 필요한 경우 용역이나 자문을 의뢰할 수 있다. <개정 2025.11.27.>",
+        "locTask": "현지 법무·회계·기술자문사 계약",
+        "locLaw": "Corporation Code(RA 11232)",
+        "locLawText": "[RA 11232 Revised Corporation Code]\n정관을 SEC에 등록하여 법인을 설립한다. RA 11232 개정으로 ▲최소 발기인·이사 수 하한(5인)이 폐지되어 1인회사(OPC)가 허용되고 ▲이사의 주식 보유 의무가 폐지되었으며 ▲법인의 영구존속이 가능해졌다. 다만 ▲이사회 과반수는 여전히 필리핀 거주자여야 하고(Sec.22) ▲재무책임자(Treasurer)는 필리핀 거주자여야 한다(Sec.24). 'RA 11232로 이사 과반 거주요건이 폐지되었다'는 것은 오기로, 해당 요건은 현행 유지됨(정정).",
+        "duration": "1~2개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S08",
+        "category": "(예비타당성조사)",
+        "domTask": "※ K-water는 공기업으로 국가재정법 §38 예타 대상이 아님. 대신 공운법 §40(예산편성) 및 내부 투자심사규정에 따라 대규모 투자 통제. 단, 정부재정 지원이 포함될 경우 기획예산처 협의 필요",
+        "domLaw": "공운법 §40(예산편성), 투심규정 §3①(심사대상), 해외사업 §8(내부의사결정)",
+        "domLawText": "[공공기관의 운영에 관한 법률 제40조(예산의 편성)]\n공기업·준정부기관은 매 회계연도 개시 전 예산을 편성하여 이사회 의결 및 주무기관 장의 승인을 받아야 한다. K-water와 같은 공기업은 국가재정법 §38 예비타당성조사 대상이 아니며, 대규모 투자 사업은 공운법 및 내부 투자심사규정에 의해 통제된다.\n\n[투자심사규정 §3①] 총사업비 50억원 이상 & 자체재원 30억원 이상인 투자사업은 내부 투자심사 대상(예비심사→본심사).\n\n※ 정부재정 지원사업(ODA·정책자금 등)이 병행될 경우에는 별도로 기획예산처와 협의 필요.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "6~9개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S09",
+        "category": "사업타당성 조사",
+        "domTask": "경제성·기술 타당성 본조사 (F/S 수행)",
+        "domLaw": "해외사업 §21(사업성 검토)",
+        "domLawText": "제21조(사업성 검토) ① 해외사업주관부서장은 해외사업선정위원회 심의를 통과한 사업에 대해 추가적인 현지조사를 수행할 수 있으며 이를 통해 수집된 정보를 활용하여 사업의 타당성을 내부적으로 검토하여야 한다. 이 경우 공사가 자체적으로 시행하거나 검증하지 않은 타당성조사 및 공사비 추정액 등의 적정성을 관련 부서의 협조를 받아 재검증하여야 한다.",
+        "locTask": "현지 F/S·지질·수문·환경 본조사, CLUP(종합토지이용계획) 및 조닝 적합성 사전검토, BCDA 현물출자(DUR/토지) 대상 제3자 독립 자산평가 의뢰 및 협의(지분율 산정 근거 확보), CDC 사업추진 적정성 협의\n\n※ USP 방식 채택 시 제안서는 BCDA에 직접 제출이 아닌 PPP Center 선제 제출 필수(RA 11966 Sec.10(a)) — F/S 단계에서 PPP Center 사전 접촉 권고.",
+        "locLaw": "PD 1586(EIA 사전검토), NBC(PD 1096), HLURB/DHSUD 조닝규정, Local Government Code(RA 7160 - CLUP 정합성), RA 7652(Investors' Lease Act - 임차 근거)",
+        "locLawText": "[PD 1586 EIS System]\n도시개발은 환경영향평가(EIS) 필수 대상(Environmentally Critical Project). F/S 단계에서 EIS 요건 및 ECC 취득 전략을 사전 검토해야 한다.\n\n[RA 7160 LGC / CLUP 정합성]\nNew Clark City 내 개발은 탈락 주(Tarlac) Capas·Bamban LGU의 CLUP(종합토지이용계획) 및 조닝 조례와의 정합성을 확인하고, 필요시 CDC·BCDA와 조닝 변경 절차를 협의해야 한다.\n\n[RA 7652 Investors' Lease Act]\n외국인투자자는 산업·상업 목적 사유지를 최초 50년 임차하고 1회 25년 연장(최대 75년) 가능. BCDA 국유지는 별도 BCDA 임대가이드라인 적용.",
+        "duration": "6~9개월",
+        "isCore": false
+    },
+    {
+        "phase": "사업개발",
+        "step": "S10",
+        "category": "사업제안서 작성",
+        "domTask": "사업구조 확정, 투자분석, 사업계획서 작성 및 구매심의(선정방식 결정), MDB/ECA 사전 금융협의(LOI) 착수",
+        "domLaw": "해외사업 §22(사업시행계획 수립), 구매심의규정",
+        "domLawText": "제22조(사업시행계획 수립) 해외사업주관부서장은 제20조제1항의 심의를 받은 사업의 추진을 위하여 PM 선정, 사업전담팀 구성, 사업추진절차, 컨소시엄 구성, 자문용역 시행여부 등을 포함한 사업시행계획을 수립하여야 한다.",
+        "locTask": "EPC사 사전 모집 - EOI발송 → Pre-Q(기술·재무·실적 적격성) → LOI 체결, 발주방식(FIDIC Silver Book 턴키 등) 결정, 외국 EPC사 PCAB Special License 취득 요건 사전 고지\n\n[사전 금융협의] ADB·IFC(MDB), K-EXIM·K-SURE(ECA) 사전 금융협의 착수 — 의향서(LOI)/Term Sheet 협의. PF(Limited Recourse) 구조 확정 및 대주단 적격성 사전 검토 병행.",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "3~4개월",
+        "isCore": false
+    },
+    {
+        "phase": "의사결정",
+        "step": "S11",
+        "category": "사전검토(투심전)",
+        "domTask": "사전검토 7개 분야 (법률·재산권·갈등·진단·설계·재무·인력)",
+        "domLaw": "투심규정 §5의2①(사전검토), 협약및법률 §10(법률검토)",
+        "domLawText": "제5조의2(심사요청 전 사전검토) ① 사업부서의 장은 다음 각 호의 사항에 대하여 소관부서의 장에게 검토를 받은 후 심사를 요청하여야 한다. 1. 「협약 및 법률자문 처리규정」 제10조에 따른 당해 사업에 대한 법률검토 : 법률부서 2. 재산권 처리방안 3. 갈등관리 필요성 4. 시설 진단 등 기술적 타당성 5. 설계 적정성 6. 투자계획, 재무구조 등을 포함한 중장기 재무 영향 7. 신규사업 인력확보계획 (본심사)\n\n제10조(투자심사 부의안건에 대한 법률검토) ① 투자심사 전 실시하는 법률검토는 제8조의 법률자문에 준하여 처리한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1개월",
+        "isCore": false
+    },
+    {
+        "phase": "의사결정",
+        "step": "S12",
+        "category": "★ 본투자심사",
+        "domTask": "본투자심사 + 해외사업리스크관리위",
+        "domLaw": "투심규정 §5⑤9호, 해외사업 §8①(내부의사결정)",
+        "domLawText": "제5조(심사요청) ⑤ 본심사는 예비심사 후 다음 각 호에서 정한 바에 따라 실시한다. 9. 해외사업 : 「해외사업리스크관리기준」 제25조제2호의 단계 전\n\n제8조(내부의사결정 절차) ① 해외사업주관부서장은 「해외사업리스크 관리기준」 제3장에 따라 해외사업 추진단계별로 리스크 관리를 하여야 한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1~2개월",
+        "isCore": true
+    },
+    {
+        "phase": "의사결정",
+        "step": "S13",
+        "category": "투자 및 자금심의위원회",
+        "domTask": "투자및자금업무심의위원회 (해외 100억 또는 USD 1,000만↑)",
+        "domLaw": "운영지침 §2①2호",
+        "domLawText": "제2조(기능) ① 위원회는 다음 각 호의 사항을 심의한다. 2. 해외투자 또는 외자유치 규모가 원화 100억원 이상 또는 외화 1천만불 이상 사업",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1개월",
+        "isCore": false
+    },
+    {
+        "phase": "의사결정",
+        "step": "S14",
+        "category": "★ 정부부처 협의",
+        "domTask": "부처 사전협의 (기후에너지환경부·재정경제부)",
+        "domLaw": "해외사업 §13②(부처협의), 공운법 시행령 §29의2(출자회사 설립 재정경제부 협의)",
+        "domLawText": "제13조(해외출자회사의 설립) ② 해외사업주관부서장은 제1항에 따라 해외출자회사를 설립할 경우 「공공기관의 운영에 관한 법률」에 따라 기후에너지환경부장관 및 재정경제부장관과 사전에 협의하여야 한다. <개정 2025.12.31.>\n\n[공공기관의 운영에 관한 법률 시행령 제29조의2]\n공기업·준정부기관이 자본출자(출자회사 설립·지분인수 포함)를 하려는 경우에는 해당 출자 전에 주무기관의 장(기후에너지환경부) 및 재정경제부장관과 미리 협의하여야 한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "2~3개월",
+        "isCore": true
+    },
+    {
+        "phase": "의사결정",
+        "step": "S15",
+        "category": "경영전략회의",
+        "domTask": "경영전략회의 심의",
+        "domLaw": "경영전략회의 운영규정",
+        "domLawText": "경영전략회의 운영규정에 따라 출자·지분매각·청산 등 공사의 주요 경영 및 경영전략에 관한 사항을 심의한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1개월",
+        "isCore": false
+    },
+    {
+        "phase": "의사결정",
+        "step": "S16",
+        "category": "★ 이사회의결",
+        "domTask": "이사회 의결 및 주무부처(기후에너지환경부) 출자 승인 신청",
+        "domLaw": "이사회 운영규정, 공운법 시행령 §27의2(기후에너지환경부 출자승인)",
+        "domLawText": "[공공기관의 운영에 관한 법률 시행령 제27조의2(출자 및 출연 등)]\n공기업·준정부기관이 다른 법인에 출자하거나 출연하고자 하는 경우에는 이사회의 의결을 거쳐 주무기관의 장(기후에너지환경부)의 승인을 받아야 한다.",
+        "locTask": "",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "1개월",
+        "isCore": true
+    },
+    {
+        "phase": "제안·협상",
+        "step": "S17",
+        "category": "★ 제안서 제출",
+        "domTask": "제안서, 입찰보증서류 제출",
+        "domLaw": "해외사업 §23(사업의 입찰, 제안 등)",
+        "domLawText": "제23조(사업의 입찰, 제안 등) ① 해외사업주관부서장은 제8조의 내부 의사결정절차에 따라 사업 참여 여부가 확정되면 입찰서 또는 제안서 제출계획을 수립하고 입찰 또는 제안을 위해 필요한 서류를 준비하여야 한다. <개정 2025.11.27.>",
+        "locTask": "USP 초안, 인허가 사전협의 (DHSUD·BCDA·CDC)",
+        "locLaw": "RA 11966 PPP Code §4·§11(USP), IRR(시행 2024.4.6), DHSUD Charter(RA 11201)",
+        "locLawText": "[RA 11966 PPP Code Sec.11]\nUnsolicited Proposal은 정부 공모 없이 민간이 자체 제안하여 타당성을 평가받는 방식이다. Sec.4 민간의 창의성 활용을 위해 종전 BOT Law의 \"신기술\" 요건이 삭제되었다.\n\n[RA 11201 DHSUD Charter]\nDHSUD(주거·도시개발부)가 신설되어 주거 및 도시개발 관련 인허가, 토지이용계획 승인 등의 권한을 관장한다.",
+        "duration": "",
+        "isCore": true
+    },
+    {
+        "phase": "제안·협상",
+        "step": "S18",
+        "category": "사업권 확보 ①적격성심사",
+        "domTask": "",
+        "domLaw": "",
+        "domLawText": "",
+        "locTask": "(접수·평가단계) ①PPP Center 완전성 판정(10 calendar days) → ②IA 상세평가(최대 90 calendar days, 기한 내 미결 시 자동승인 'deemed approved') → ③협상(최소 30일~최대 150일, IA 재량) → ④OPS 부여(협상 타결 후, 유효 1년)",
+        "locLaw": "RA 11966 PPP Code §4·§11, 서명 2023.12.5 / IRR 2024.4.6, BOT Law 전면대체",
+        "locLawText": "[RA 11966 PPP Code Sec.4 / Sec.11 / Sec.10 및 IRR 2024]\n구 BOT법(RA 7718)을 전면 대체하며, 민간제안(USP) 사업의 적격성 심사 및 원제안자 지위(OPS) 부여 기준을 규정한다. (2023.12.5 서명, 2023.12.23 시행, IRR 2024.4.6 발효)\n\n[처리 절차] ①USP를 PPP센터에 제출하면 수령일로부터 10일 이내에 완전성(completeness) 및 적정 승인기관을 판정한다. ②완전 판정 시 실시기관(IA)으로 이송되어 상세평가(Detailed Evaluation, 최대 90 calendar days, 기한 내 미결 시 자동승인 'deemed approved')를 거친다. ③IA가 USP를 수락하면 사안의 복잡성에 따라 최소 30일 이상, 최대 150일 초과 불가(IA 재량 설정) 조건으로 협상한다. '기본값 80일' 개념은 IRR 예시치일 뿐 법적 default 값이 아님.\n\n※ 중요: OPS는 USP 제출 즉시가 아니라 'IA와의 협상이 성공적으로 타결된 후' 부여되며, 부여일로부터 1년간 유효하다. OPS는 ①해당 제안에 대한 배타적 권리(타 민간제안 차단)와 ②Swiss Challenge에서의 매칭권을 보장한다.",
+        "duration": "2~3개월",
+        "isCore": false
+    },
+    {
+        "phase": "제안·협상",
+        "step": "S19",
+        "category": "사업권 확보 ②상위기관 승인",
+        "domTask": "",
+        "domLaw": "",
+        "domLawText": "",
+        "locTask": "(승인단계) BCDA Board 승인 + GCG endorsement → 협상 조건에 대해 상위기관 승인",
+        "locLaw": "RA 11966 Sec.7 / IRR §24~25, RA 10149 / NEDA JV Guidelines §7.2",
+        "locLawText": "[RA 11966 Sec.7 승인 권한]\n총사업비 PHP 150억(15 billion) 초과 국가사업은 NEDA Board 승인이 필수이며 NEDA-ICC(투자조정위)의 우호적 권고를 거친다. PHP 150억 미만 사업은 실시기관의 장(IA장) 또는 이사회(governing board)가 승인한다. 지방사업(LGU)은 해당 지방의회(Sanggunian)가 승인한다. ※ 기존 조문 §13~15는 투자회수(수익보장) 조항으로 승인 기준과 무관하여 §7로 정정함.\n\n[RA 10149 GOCC Governance Act / NEDA JV Guidelines §7.2.a.ii]\nBCDA와 같은 GOCC가 JV 법인(SPC) 설립에 참여하므로 SEC 등록 및 정관 등기 전 GCG(Governance Commission for GOCCs) endorsement 획득이 선행 필수다.",
+        "duration": "",
+        "isCore": false
+    },
+    {
+        "phase": "제안·협상",
+        "step": "S20",
+        "category": "사업권 확보 ③Swiss Challenge",
+        "domTask": "",
+        "domLaw": "",
+        "domLawText": "",
+        "locTask": "(조달단계) Swiss Challenge 공개경쟁 / 매칭권(Right to Match) 행사 / EPC 계약확정",
+        "locLaw": "RA 11966 Sec.10(e) / IRR §62",
+        "locLawText": "[RA 11966 Sec.10(e) Swiss Challenge / 매칭권]\n비교제안 공고기간: 90일~1년(IA 제안 → Approving Body 승인). 원제안자의 매칭권(Right to Match) 행사 기간: 제3자 비교제안서 제출 시 30 calendar days 이내. 승인 후 공고 시작은 7 calendar days 이내, 비교제안 문서 배포는 공고 후 20 calendar days 이내. 기존의 '30일 공고' 기재는 매칭권 기간(30일)과 혼동하여 오기된 것이므로 정정함.",
+        "duration": "",
+        "isCore": false
+    },
+    {
+        "phase": "제안·협상",
+        "step": "S21",
+        "category": "계약 체결",
+        "domTask": "계약 체결",
+        "domLaw": "해외사업 §25(협약 및 계약의 체결), §26②(공사·용역계약), 협약및법률 §5(협약검토)",
+        "domLawText": "제25조(협약 및 계약의 체결) ① 해외사업주관부서장은 협약 또는 계약을 체결하고자 하는 경우 계약조건 등 법률적 사항을 면밀히 검토한 후 법률부서장에게 협약 검토를 요청해야 한다. \n\n제26조(공사 및 용역 계약) ② 해외사업주관부서장은 제1항의 계약을 재정경제부 「공기업·준정부기관 계약사무 규칙」 및 공사 규정에 따라 체결하여야 한다. <개정 2025.12.31.>",
+        "locTask": "본계약 체결, EPC·O&M·요금계약 초안",
+        "locLaw": "RA 11966 §13, Civil Code of Philippines",
+        "locLawText": "[RA 11966 Sec.13 및 필리핀 민법]\nConcession Agreement(사업양보계약) 체결 및 계약의 효력, 양 당사자의 의무이행, 손해배상 등 계약 전반에 관한 사항은 필리핀 민법(Civil Code)의 적용을 받는다.",
+        "duration": "2~3개월",
+        "isCore": false
+    },
+    {
+        "phase": "법인·재원",
+        "step": "S22",
+        "category": "SPC 설립 ①SEC 등록",
+        "domTask": "현물·현금 출자 집행, 해외직접투자 신고(지정외국환은행), 출자회사관리부서 협의",
+        "domLaw": "해외사업 §13(해외출자회사의 설립), 외국환거래법 §18(해외직접투자 신고 - 지정외국환은행)",
+        "domLawText": "제13조(해외출자회사의 설립) ① 해외사업주관부서장은 해외사업 추진을 위하여 필요한 경우 출자회사관리부서장과 협의하여 해외출자회사(SPC)를 설립할 수 있다.\n\n[외국환거래법 제18조(자본거래의 신고 등)]\n해외직접투자(현금 출자)는 지정외국환은행에 사전 신고 후 송금. 출자 지분이 취득되면 외화증권취득보고서 제출, 회계연도 종료 후 5개월 이내 연간사업실적보고서 제출 의무. ※ 출자금 송금 전 반드시 신고 완료해야 하며, 사후신고는 과태료 대상.",
+        "locTask": "JV 법인(SPC) 설립·SEC 등록, BSP 외국인투자등록(FXIRR), BCDA JV 가이드라인 절차 이행",
+        "locLaw": "RA 11232(SPC 설립), BCDA JV Guidelines(BCDA 자체 가이드라인), BSP FX Manual(FXIRR 등록)",
+        "locLawText": "[RA 11232 Revised Corporation Code]\nSPC 정관을 SEC에 등록. 이사회 과반수는 필리핀 거주자(Sec.22), 재무책임자(Treasurer)도 필리핀 거주자 필수(Sec.24). 1인회사(OPC) 허용, 최소이사수 하한·이사 주식보유의무 폐지.\n\n[BCDA JV 가이드라인]\nBCDA는 BCDA JV Guidelines에 따라 파트너 선정(공개경쟁 또는 협상), JV 회사 구조 확정, 이사회 구성을 진행한다. K-water(현금)↔BCDA(토지 현물출자) 지분구조를 JV 협약에 명확히 정의해야 한다.\n\n[BSP Foreign Exchange Manual]\n반입 투자금(K-water 출자금)을 BSP에 등록하여 FXIRR 취득 시 배당금·청산금의 자유로운 해외 환류 권리 보장.",
+        "duration": "1~2개월",
+        "isCore": false
+    },
+    {
+        "phase": "법인·재원",
+        "step": "S23",
+        "category": "SPC 설립 ②투자등록·인센티브",
+        "domTask": "K-SURE 해외투자보험 가입, 해외건설촉진법 수주신고(계약 후 30일 이내), 해외건설협회 합작투자 신고",
+        "domLaw": "한국무역보험법 §34(해외투자보험), 해외건설촉진법 §21(합작투자 신고), 해외건설촉진법 §23(수주신고 - 계약 후 30일)",
+        "domLawText": "[한국무역보험법 제34조(해외투자보험)]\n공사 또는 SPC가 출자한 해외투자자금에 대해 수용, 전쟁, 송금제한 등 비상위험으로 발생하는 손실을 보상. SPC 설립 후 투자금 집행 전 가입이 원칙. 필리핀은 정치적 리스크 국가로 가입 실익 검토 필요.\n\n[해외건설촉진법 제21조(합작투자 신고)]\n해외건설업자가 외국인과 합작하여 현지법인(SPC)을 설립하는 경우 국토교통부장관에게 신고해야 한다.\n\n[해외건설촉진법 제23조(수주신고)]\n해외건설 도급계약 또는 개발사업 계약을 체결한 경우 계약 체결일로부터 30일 이내에 국토교통부장관에게 수주신고를 해야 한다. 도시개발 EPC 계약 체결 시 해당.",
+        "locTask": "외국인투자등록(FIA), CDC 특별경제구역 등록(1차, CSEZ 원스톱샵) → BOI CREATE Act(RA 11534) 인센티브(ITH 4~7년) 병행 신청. PEZA 등록 조건부 별도 협의.",
+        "locLaw": "FIA(RA 7042) + RA 11647, RA 7227(CDC 관할), BOI(CREATE Act RA 11534), BCDA-PEZA MOU(2025), 한-필 DTAA",
+        "locLawText": "[RA 7042 Foreign Investments Act / RA 11647 개정]\n도시개발·부동산 개발사업은 외국인투자 제한 목록(Negative List) 비해당. 외국인 100% 지분 가능(단 토지소유 불가).\n\n[RA 7227 / CDC 1차 관할 및 특별경제구역 등록]\nNew Clark City는 Clark Special Economic Zone(CSEZ) 내에 위치하여 CDC가 1차 관할기관이다. CDC 등록 시 GIE(Gross Income Earned) 5% 특별세율, 관세 면제, 수입제한 완화 혜택을 받으며 CDC 원스톱샵을 통해 등록한다.\n\n[RA 11534 CREATE Act / BOI 등록]\nBOI에 도시개발·인프라 사업으로 등록하여 ITH(소득세 유예, 4~7년)를 신청할 수 있다.\n\n[PEZA 등록 조건부 가능 (RA 7916 / BCDA-PEZA MOU 2025.04)]\nBCDA와 PEZA의 공동 촉진 MOU에 기반하여, PEZA 산업단지로 별도 지정된 구역(예: Filinvest 288ha)에 한해 제한적으로 등록 가능하나 사전 CDC·BOI·PEZA 3자 협의가 필요하다.\n\n[한-필 DTAA]\n지분 25% 이상 배당 10%(미만 25%), 이자 10%(공채)/15%(기타).",
+        "duration": "1~2개월",
+        "isCore": false
+    },
+    {
+        "phase": "법인·재원",
+        "step": "S24",
+        "category": "SPC 설립 ③재원조달",
+        "domTask": "재원 조달 - 금융 계약 · 자금 인출 (PF·ECA·MDB)",
+        "domLaw": "외국환거래법 §18(자본거래 신고 - 재정경제부/지정외국환은행)",
+        "domLawText": "[외국환거래법 제18조(자본거래의 신고 등)] ① 자본거래를 하려는 자는 대통령령으로 정하는 바에 따라 재정경제부장관에게 신고하여야 한다. ② 해외직접투자는 지정외국환은행의 장에게 신고하며, 일정 금액 이상은 한국은행에 신고한다. 회계연도 종료 후 5개월 이내 사후보고 의무가 있다.",
+        "locTask": "Government Undertakings(VGF·요구불보증·수익보장) 패키지 협상 타결 — 금융종결(Financial Close) 선결조건(S21 계약체결 후 대주단 실사 전 확정 필요), 현지 금융계약·계좌개설·환헤지, BSP 외화차입 등록(외채 등록), 대주단 직접계약 체결",
+        "locLaw": "BSP Foreign Exchange Manual(외화차입·외채 등록), Civil Code(담보·양도), RA 11966 §16 / IRR §72~73(정부지원)",
+        "locLawText": "외화 자금 조달 및 환헷지 계약 시 필리핀 중앙은행(BSP)의 외환거래규정(Foreign Exchange Manual)을 준수해야 한다.",
+        "duration": "2~3개월",
+        "isCore": false
+    },
+    {
+        "phase": "토지·인허가",
+        "step": "S25",
+        "category": "토지 확보",
+        "domTask": "",
+        "domLaw": "",
+        "domLawText": "",
+        "locTask": "BCDA 국유지 장기임차계약 체결(50+25년) / SPC 명의 등록",
+        "locLaw": "BCDA Charter(RA 7227) §5(h)(임대권한), BCDA 부동산 매각·임대 가이드라인(임차 최대 75년), 헌법 Art.XII §7(외국인 토지소유 금지)",
+        "locLawText": "[BCDA 토지 임차 구조]\nNew Clark City 부지는 BCDA 관할 국유지이므로 외국인 사유지 임차법(RA 7652)이 아닌 BCDA의 「부동산 매각·임대 가이드라인」이 직접 적용된다. BCDA는 RA 7227 Sec.5(h)에 따라 부동산 임대 권한을 보유하며, 임차기간은 최초 50년, 1회 25년 갱신(최대 75년) 기준을 적용한다.\n\n[1987 헌법 Art.XII Sec.7]\n외국인 및 외국인 지분 과반 법인은 필리핀 사유지 소유 불가. SPC의 토지소유가 아닌 장기임차 구조로 권리를 확보해야 함.\n\n[SPC 토지권리 구조]\nJV SPC가 BCDA로부터 직접 임차하거나, BCDA-JV간 개발협정(DA)에서 토지사용권을 부여받는 방식을 계약에서 명확히 정의해야 한다.",
+        "duration": "3~6개월",
+        "isCore": false
+    },
+    {
+        "phase": "토지·인허가",
+        "step": "S26",
+        "category": "마스터플랜·조닝 승인",
+        "domTask": "",
+        "domLaw": "",
+        "domLawText": "",
+        "locTask": "마스터플랜 수립 및 CDC·BCDA 승인, DHSUD 사업등록(Registration) 및 개발허가(DP) 취득, 분양허가(LTS) 취득, 기반시설 이행보증금(Performance Bond) 예치, 사회주택 20% 배정계획 포함, LGU 조닝확인(Locational Clearance) ※ EIS(S27)는 마스터플랜 확정 직후 착수 — S26·S27 타임라인 타이트하게 연계 필요.",
+        "locLaw": "DHSUD Charter(RA 11201), PD 957 §4~§6(사업등록·DP·LTS·이행보증), RA 7279 §18(사회주택 20%), LGC(RA 7160 - 조닝확인·LGU 개발허가), BCDA/CDC 개발규정",
+        "locLawText": "[RA 11201 DHSUD Charter / PD 957]\n※ 실제 선행 순서: ①마스터플랜 수립 → ②LGU Locational Clearance(조닝확인) → ③DHSUD 사업등록 및 DP(개발허가) → ④LTS(분양허가) 취득. EIS(ECC)는 마스터플랜 확정 후 착수 가능.\n\nPD 957 Sec.4 분양 전 DHSUD에 사업등록 필수. Sec.5 개발허가(DP, Development Permit) 취득 — 세부설계·기반시설 계획 첨부. Sec.6 기반시설(상하수도·전기·도로) 완공 이행을 보증하는 Performance Bond(이행보증금) 예치 필수.\n\n[RA 7279 Sec.18 사회주택]\n주거단지 개발 시 총 주거용지의 20%를 Socialized Housing으로 배정하거나 동등가액 분담금 납부.\n\n[RA 7160 LGC / LGU Locational Clearance]\nBuilding Permit 신청 전에 LGU(또는 BCDA/CDC 원스톱샵)로부터 Locational Clearance(위치·조닝 확인) 취득 필수. 조닝 조례 불일치 시 조닝 변경(Rezoning) 또는 용도지역 예외 허가 별도 절차 필요.",
+        "duration": "6~9개월(S27 EIS 착수 병행 필수)",
+        "isCore": false
+    },
+    {
+        "phase": "토지·인허가",
+        "step": "S27",
+        "category": "환경영향평가(EIS·ECC)",
+        "domTask": "",
+        "domLaw": "해외사업 §15(환경사회분야 관리)",
+        "domLawText": "제15조(환경사회분야 관리) ① 해외사업주관부서장은 사업추진단계별 환경사회분야의 리스크 저감 및 대응을 위해 「해외사업 환경사회분야 관리 업무 기준」을 준수하여야 한다.",
+        "locTask": "EIS 수행 → DENR-EMB ECC 발급, Scoping 공청회, 사회영향평가(SIA) 병행, 기후변화 취약성평가(CCVA) 포함",
+        "locLaw": "PD 1586(EIS System), DENR DAO 2003-30(EIS 처리 60영업일), RA 9275 Clean Water Act §14(Wastewater Permit), Climate Change Act(RA 9729 - CCVA), RA 8749 Clean Air Act(대기배출허가)",
+        "locLawText": "[PD 1586 EIS System / DENR DAO 2003-30]\n도시개발사업은 Environmentally Critical Project(ECP)로 EIS 제출 필수. ①Scoping(평가 범위 확정) → ②EIS 작성·제출 → ③EMB 검토(60영업일, 공청회 포함) → ④ECC 발급 순서. ECC 없이는 공사 착수 불가.\n\n[RA 9275 Clean Water Act Sec.14]\n오수·폐수 배출 시설은 DENR-EMB로부터 Wastewater Discharge Permit 취득 필수. ECC 조건부로 부과되는 경우 많음.\n\n[RA 9729 Climate Change Act]\nEIS에 기후변화 취약성 평가(CCVA) 결과를 포함하고 적응 설계를 반영해야 한다.\n\n[RA 8749 Clean Air Act]\n건설장비·시설 대기오염물질 배출 시 Air Pollution Source Installation Permit(APSIP) 취득 필요. ECC 조건 항목으로 통합 관리.",
+        "duration": "9~12개월",
+        "isCore": false
+    },
+    {
+        "phase": "토지·인허가",
+        "step": "S28",
+        "category": "건축 및 개발허가",
+        "domTask": "",
+        "domLaw": "해외사업 §27(인허가 등)",
+        "domLawText": "제27조(인허가 등) 해외사업주관부서장은 현지국가의 법령이나 제도에서 정하는 바에 따라 사업 착수에 필요한 인·허가 절차 등을 거쳐야 한다.",
+        "locTask": "건축허가(Building Permit) 취득, 기반시설 착공, 건축물 사용승인(Certificate of Occupancy) 및 FSIC(소방안전인증) 취득, CDC/BCDA 원스톱 인허가 창구 활용",
+        "locLaw": "NBC(PD 1096 - 건축허가·사용승인), Fire Code(RA 9514 - FSIC), LGC(RA 7160 §444 - 건축허가 권한), RA 9275(Wastewater Permit - 운영 전 취득), BCDA/CDC 원스톱샵",
+        "locLawText": "[PD 1096 National Building Code]\n착공 전 Building Permit(건축허가) 취득 필수. New Clark City는 BCDA/CDC 원스톱샵에서 NBC 소관 건축허가를 통합 처리. ※ Locational Clearance(조닝확인)는 S26 단계에서 선행 취득.\n\n준공 후 Certificate of Occupancy(사용승인) 취득 — NBC §304 기준. 건축물의 실사 및 검사 합격 후 발급.\n\n[RA 9514 Fire Code / BFP]\n사용승인 전에 BFP(Bureau of Fire Protection)로부터 FSIC(Fire Safety Inspection Certificate) 취득 필수. 스프링클러·화재경보·피난시설 기준 충족 확인.\n\n[RA 9275 Wastewater Discharge Permit]\nECC 조건으로 부과되며, 시설 운영 개시 전에 DENR-EMB로부터 취득. S27 ECC 취득 후 후속 조치로 처리.",
+        "duration": "3~6개월",
+        "isCore": false
+    },
+    {
+        "phase": "시공·운영",
+        "step": "S29",
+        "category": "시공 관리 (EPC)",
+        "domTask": "본부 시공·운영 관리",
+        "domLaw": "해외사업 §7(해외사업관리), §26(공사·용역계약)",
+        "domLawText": "제26조(공사 및 용역 계약) ② 해외사업주관부서장은 제1항의 공사 및 용역 계약을 재정경제부 「공기업·준정부기관 계약사무 규칙」 및 공사 규정에 따라 체결하여야 한다.",
+        "locTask": "EPC 시공착수 및 건설, 파견인력 외국인고용허가(AEP) 취득 (LMT/ENT 테스트 대비)",
+        "locLaw": "NBC(PD 1096), Labor Code(PD 442 Art.40 - AEP 취득), DOLE DO 248-2025(AEP 노동시장/경제적필요성 평가 강화), RA 11058(OSH)",
+        "locLawText": "[PD 442 Labor Code Art.40 외국인고용허가]\n필리핀에 파견되는 외국인 직원은 노동부(DOLE)로부터 AEP(외국인고용허가)를 필수 취득하여야 한다.\n\n[DOLE DO 248-2025 / 2025.2.10 발효]\n외국인 고용 시 경제적 필요성 테스트(ENT)가 신설되어 인센티브 수혜 기업 및 전략산업 등에 추가 적용되며, 노동시장 테스트(LMT)가 신문 1회 통합+PhilJobNet+PESO 3채널 공고로 간소화(공고 유효 최대 45일)되고, Understudy Training Program(UTP)이 강화되어 현지인 후계자 육성 계획 제출이 의무화됨. 기존의 '일반관리직 제한' 표현은 단순화된 것이므로 대체함.\n\n[RA 11058 OSH Law]\n건설현장 및 사업장의 산업안전보건 기준 위반 시 강력한 벌금 및 작업중지 조치가 적용된다.",
+        "duration": "24~36개월",
+        "isCore": false
+    },
+    {
+        "phase": "시공·운영",
+        "step": "S30",
+        "category": "파견인력 안전 확보",
+        "domTask": "해외 파견인력 안전확보",
+        "domLaw": "해외사업 §15의2(안전확보), §12(직원의 해외파견), §38(현지고용인의 채용)",
+        "domLawText": "제15조의2(안전확보) ① 공사는 국외근무직원 및 제38조에 따른 현지고용원의 안전확보 등을 위해 노력하여야 한다. ② 공사는 국외근무직원에게 해외사업 수행 국가의 안전사항 등을 주지시켜야 한다.\n\n제12조(직원의 해외파견) ① 원활한 추진을 위해 필요한 경우 인사부서장에게 직원 파견 요청을 할 수 있다.\n\n제38조(현지고용인의 채용) 사업단장은 해외사업주무부서장의 승인을 받아 현지고용인을 채용할 수 있으며, 복무관리는 현지 법령을 고려하여 사장이 따로 정한다.",
+        "locTask": "현지 안전관리·BCP 운영",
+        "locLaw": "OSH Standards(DOLE), RA 11058(OSH Law)",
+        "locLawText": "현지 사업장의 임직원 안전 및 비상대책(BCP) 운영 요건을 충족해야 한다.",
+        "duration": "시공 전기간",
+        "isCore": false
+    },
+    {
+        "phase": "시공·운영",
+        "step": "S31",
+        "category": "시운전 및 상업운전",
+        "domTask": "시운전·상업운전 개시(O&M·수익회수)",
+        "domLaw": "해외사업 §7(해외사업관리)",
+        "domLawText": "제7조(해외사업관리) ① 해외사업주관부서장은 회계기준을 준수하고, 해외사업의 매출 및 수익 인식 기준에 대하여 계약회계부서장과 사전 협의를 하여야 한다. <개정 2025.11.27.>",
+        "locTask": "O&M 개시, 분양·임대 수익회수, Concession Agreement 이행, 성과지표(KPI) 보고, 입주민 서비스 개시",
+        "locLaw": "RA 11966 PPP Code §16(O&M 의무), Concession Agreement 조건, DHSUD/PD 957(분양·관리 의무), RA 7279(사회주택 이행),  LGU 세금 및 부담금(부동산세·RPT 등)",
+        "locLawText": "[RA 11966 PPP Code Sec.16 O&M 의무]\nConcession Agreement에 따라 합의된 서비스 수준(SLA)·KPI를 이행해야 하며, 미달 시 위약금·계약해지 조항이 적용된다. BCDA 및 PPP센터에 정기 실적 보고 의무.\n\n[PD 957 / DHSUD 분양·관리 의무]\n입주자 분양 및 임대 계약, 관리비 부과, 기반시설 완공 이행보증 해제 절차를 DHSUD 기준에 따라 이행해야 한다.\n\n[RA 7279 사회주택 이행 모니터링]\n주거단지 개발분에 대한 사회주택(20%) 배정 이행 실적을 DHSUD에 보고·확인.\n\n[LGU 지방세]\n부동산세(Real Property Tax·RPT) 및 개발 관련 지방 부담금은 탈락 주(Tarlac) Capas·Bamban LGU 세무 관할에 따라 납부.",
+        "duration": "운영 30년+",
+        "isCore": false
+    },
+    {
+        "phase": "사업관리",
+        "step": "S32",
+        "category": "사업관리위원회",
+        "domTask": "사업관리위원회 보고, 사업 중간평가 (총사업비 30%, 60%, 준공 시점)",
+        "domLaw": "해외사업 §30(사업관리위원회 보고), 투자심사 및 총사업비관리규정 §21",
+        "domLawText": "제30조(사업관리위원회 보고) 수행 중인 모든 해외사업의 현황 및 현안 점검을 위해 해외사업관리위원회에 정기적으로 보고하여야 한다.\n\n[투자심사 및 총사업비관리에 관한 규정 제21조(사업성 관리)]\n② 총사업비 300억원 이상인 수익사업은 총사업비의 30퍼센트가 투입된 시점, 60퍼센트가 투입된 시점, 준공 시점에 사업 중간평가를 실시하여야 한다.",
+        "locTask": "현지 경영성과 보고, 배당 송금(BSP 등록기준 한국 환류)",
+        "locLaw": "RA 11966 PPP Code(계약이행보고), BSP FX Manual(배당 송금), 한-필 DTAA(배당 원천징수 10%)",
+        "locLawText": "[RA 11966 PPP Code 계약이행]\n사업 추진 현황 및 실적을 정기적으로 PPP센터와 BCDA에 보고해야 한다.\n\n[BSP FX Manual 및 DTAA]\n송금 은행에 외환등록증(FXIRR) 및 DTAA에 따른 저율과세 신청서(TTB 승인)를 제출하여 10% 세율로 배당금을 송금한다.",
+        "duration": "운영 전기간",
+        "isCore": false
+    },
+    {
+        "phase": "사업관리",
+        "step": "S33",
+        "category": "리스크 모니터링",
+        "domTask": "해외사업리스크관리위(운영), IRR 최초 1%P↓ + 추가 1%P↓ 시 보완",
+        "domLaw": "투심규정 §21①1호(사업성 관리), 해외사업 §29의2(재무성과 분석)",
+        "domLawText": "[투자심사 및 총사업비관리에 관한 규정 제21조(사업성 관리)]\n③ 중간평가 결과 투자심사 대비 사업성(IRR)이 최초 1퍼센트포인트 이상 하락 및 1퍼센트포인트 이상 추가 하락 시 또는 공사 현금유입액이 100억원 이상 감소 예상 시 보완대책을 마련하여 심사부서장에게 제출해야 한다.\n\n제29조의2(재무성과 분석) ① 해외사업주무부서장은 해외출자회사로부터 자료를 취합하여 분기별로 재무성과 분석을 실시하여야 한다. [본조신설 2025.11.27.]",
+        "locTask": "현지 운영지표 모니터링",
+        "locLaw": "",
+        "locLawText": "",
+        "duration": "중대 리스크 시",
+        "isCore": false
+    }
+];
+  /* DATA_HANDBOOK_END */
+
+  // 로컬 스토리지 데이터 동기화 초기화
+  const defaultHandbookData = JSON.parse(JSON.stringify(handbookData));
+  handbookData = JSON.parse(localStorage.getItem('ncc_handbook_data_apple_v6')) || defaultHandbookData;
+
+  function saveState() {
+    localStorage.setItem('ncc_handbook_data_apple_v6', JSON.stringify(handbookData));
+    
+    // Save handbook title & description
+    const titleEl = document.getElementById('handbook-title');
+    const descEl = document.getElementById('handbook-description');
+    if (titleEl && descEl) {
+      localStorage.setItem('ncc_handbook_title', titleEl.innerText.trim());
+      localStorage.setItem('ncc_handbook_desc', descEl.innerText.trim());
+    }
+
+    // Save law title & description
+    const lawTitleEl = document.getElementById('law-title');
+    const lawDescEl = document.getElementById('law-description');
+    if (lawTitleEl && lawDescEl) {
+      localStorage.setItem('ncc_law_title', lawTitleEl.innerText.trim());
+      localStorage.setItem('ncc_law_desc', lawDescEl.innerText.trim());
+    }
+
+    // Save info title & description
+    const infoTitleEl = document.getElementById('info-title');
+    const infoDescEl = document.getElementById('info-description');
+    if (infoTitleEl && infoDescEl) {
+      localStorage.setItem('ncc_info_title', infoTitleEl.innerText.trim());
+      localStorage.setItem('ncc_info_description', infoDescEl.innerText.trim());
+    }
+  }
+
+  // ─── 날짜 포맷 헬퍼 ───
+  function getTimestamp() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+  }
+
+  // ─── HTML 저장: 현재 데이터들과 DOM 상태가 적용된 완전한 HTML 파일 다운로드 ───
+    window.exportAsHTML = async function() {
+    const clone = document.documentElement.cloneNode(true);
+    
+    // Remove contenteditable and reset edit classes/styles
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    if (clone.body) clone.body.classList.remove('edit-mode-active');
+    
+    const toggleBtn = clone.querySelector('#toggle-edit-mode-btn');
+    if (toggleBtn) {
+      toggleBtn.style.background = '#fff';
+      toggleBtn.style.color = '#515154';
+      toggleBtn.style.borderColor = 'rgba(0,0,0,0.1)';
+      const span = toggleBtn.querySelector('span');
+      if (span) span.innerText = '편집 활성화';
+    }
+
+    let output = '<!DOCTYPE html>\n' + clone.outerHTML;
+
+    // 1. Replace handbookData
+    const hStartMarker = '/*' + ' DATA_HANDBOOK_START ' + '*/';
+    const hEndMarker = '/*' + ' DATA_HANDBOOK_END ' + '*/';
+    const start = output.indexOf(hStartMarker);
+    const end = output.indexOf(hEndMarker, start);
+    if (start !== -1 && end !== -1) {
+      const newDataBlock = hStartMarker + '\n  let handbookData = ' + JSON.stringify(handbookData, null, 4) + ';';
+      output = output.slice(0, start) + newDataBlock + output.slice(end);
+    }
+
+    // 2. Replace defaultLawDatabase
+    const lStartMarker = '/*' + ' DATA_LAW_START ' + '*/';
+    const lEndMarker = '/*' + ' DATA_LAW_END ' + '*/';
+    const lStart = output.indexOf(lStartMarker);
+    const lEnd = output.indexOf(lEndMarker, lStart);
+    if (lStart !== -1 && lEnd !== -1) {
+      const newLawBlock = lStartMarker + '\n  const defaultLawDatabase = ' + JSON.stringify(lawDatabase, null, 4) + ';';
+      output = output.slice(0, lStart) + newLawBlock + output.slice(lEnd);
+    }
+
+    // 3. Replace defaultInfoData
+    const iStartMarker = '/*' + ' DATA_INFO_START ' + '*/';
+    const iEndMarker = '/*' + ' DATA_INFO_END ' + '*/';
+    const iStart = output.indexOf(iStartMarker);
+    const iEnd = output.indexOf(iEndMarker, iStart);
+    if (iStart !== -1 && iEnd !== -1) {
+      const newInfoBlock = iStartMarker + '\n  const defaultInfoData = ' + JSON.stringify(infoData, null, 4) + ';';
+      output = output.slice(0, iStart) + newInfoBlock + output.slice(iEnd);
+    }
+
+    // 4. Replace lastSavedTimestamp
+    const tStartMarker = '/*' + ' DATA_TIMESTAMP_START ' + '*/';
+    const tEndMarker = '/*' + ' DATA_TIMESTAMP_END ' + '*/';
+    const tStart = output.indexOf(tStartMarker);
+    const tEnd = output.indexOf(tEndMarker, tStart);
+    if (tStart !== -1 && tEnd !== -1) {
+      const newTimestamp = getTimestamp();
+      const newTimeBlock = tStartMarker + '\n  const lastSavedTimestamp = "' + newTimestamp + '";';
+      output = output.slice(0, tStart) + newTimeBlock + output.slice(tEnd);
+    }
+
+    // Clean up old patch scripts if any
+    const tagStart = '<' + 'script class="patch-script">';
+    const tagEnd = '</' + 'script>';
+    const patchScriptRegex = new RegExp(tagStart + '[\\s\\S]*?' + tagEnd, 'g');
+    output = output.replace(patchScriptRegex, '');
+
+    const fileName = `NewClarkCity_Procedure_${getTimestamp()}.html`;
+
+    // Try modern File System Access API first (supported by Chrome, Edge, etc.)
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: fileName,
+          types: [{
+            description: 'HTML Files',
+            accept: { 'text/html': ['.html'] }
+          }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(output);
+        await writable.close();
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return; // User cancelled
+        console.warn("showSaveFilePicker failed, falling back to standard download:", err);
+      }
+    }
+
+    // Fallback standard download
+    const blob = new Blob([output], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  // ─── JSON 백업: 모든 로컬 데이터를 하나의 JSON 파일로 백업 다운로드 ───
+  window.exportAsJSON = function() {
+    const backupData = {
+      handbookData: handbookData,
+      lawDatabase: lawDatabase,
+      infoData: infoData
+    };
+    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `NewClarkCity_Backup_${getTimestamp()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  // ─── HTML/JSON 불러오기 ───
+  window.importFromFile = function(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = e.target.result;
+      try {
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          if (parsed.handbookData && parsed.lawDatabase) {
+            if (!confirm("백업 파일에서 추진절차, 법령 조문, 사업소개 데이터를 한꺼번에 복원하시겠습니까?")) return;
+            handbookData = parsed.handbookData;
+            lawDatabase = parsed.lawDatabase;
+            if (parsed.infoData) {
+              infoData = parsed.infoData;
+              saveInfoState();
+            }
+            saveState();
+            saveLawState();
+            renderTable();
+            renderLawSidebar();
+            renderLawArticles(selectedLawName);
+            if (window.renderInfoSidebar) {
+              renderInfoSidebar();
+              renderInfoDetail();
+            }
+            alert("✓ 모든 데이터가 성공적으로 복원되었습니다.");
+          } else {
+            const imported = parsed.data || parsed;
+            if (!Array.isArray(imported)) throw new Error('올바른 JSON 형식이 아닙니다.');
+            if (!confirm(`파일에서 ${imported.length}개 단계를 불러옵니다.\n현재 데이터는 덮어씌워집니다. 계속하시겠습니까?`)) return;
+            handbookData = imported;
+            saveState();
+            renderTable();
+            alert(`✓ ${imported.length}개 단계를 성공적으로 불러왔습니다.`);
+          }
+
+        } else if (file.name.endsWith('.html') || file.name.endsWith('.htm')) {
+          // Extract data using markers if present, or search strings
+          const hStartMarker = '/*' + ' DATA_HANDBOOK_START ' + '*/';
+          const hEndMarker = '/*' + ' DATA_HANDBOOK_END ' + '*/';
+          let s1 = text.indexOf(hStartMarker);
+          let e1 = text.indexOf(hEndMarker, s1);
+          let dataStr1;
+          
+          if (s1 !== -1 && e1 !== -1) {
+            const block = text.substring(s1 + hStartMarker.length, e1);
+            const assignIdx = block.indexOf('=');
+            dataStr1 = block.substring(assignIdx + 1).trim();
+            if (dataStr1.endsWith(';')) dataStr1 = dataStr1.slice(0, -1);
+          } else {
+            // Fallback to searching literal let handbookData = [
+            const m = 'let handbookData = [';
+            s1 = text.indexOf(m);
+            e1 = text.indexOf('\n  ];', s1);
+            if (s1 !== -1 && e1 !== -1) {
+              dataStr1 = '[' + text.substring(s1 + m.length, e1) + ']';
+            }
+          }
+
+          if (!dataStr1) throw new Error('HTML 파일에서 추진절차 데이터를 찾지 못했습니다.');
+          const imported1 = JSON.parse(dataStr1);
+          if (!Array.isArray(imported1)) throw new Error('추진절차 데이터 파싱에 실패했습니다.');
+
+          // Extract law database
+          const lStartMarker = '/*' + ' DATA_LAW_START ' + '*/';
+          const lEndMarker = '/*' + ' DATA_LAW_END ' + '*/';
+          let s2 = text.indexOf(lStartMarker);
+          let e2 = text.indexOf(lEndMarker, s2);
+          let dataStr2;
+          
+          if (s2 !== -1 && e2 !== -1) {
+            const block = text.substring(s2 + lStartMarker.length, e2);
+            const assignIdx = block.indexOf('=');
+            dataStr2 = block.substring(assignIdx + 1).trim();
+            if (dataStr2.endsWith(';')) dataStr2 = dataStr2.slice(0, -1);
+          } else {
+            const m = 'const defaultLawDatabase = [';
+            s2 = text.indexOf(m);
+            e2 = text.indexOf('\n  ];', s2);
+            if (s2 !== -1 && e2 !== -1) {
+              dataStr2 = '[' + text.substring(s2 + m.length, e2) + ']';
+            }
+          }
+
+          // Extract info data
+          const iStartMarker = '/*' + ' DATA_INFO_START ' + '*/';
+          const iEndMarker = '/*' + ' DATA_INFO_END ' + '*/';
+          let s3 = text.indexOf(iStartMarker);
+          let e3 = text.indexOf(iEndMarker, s3);
+          let dataStr3;
+          
+          if (s3 !== -1 && e3 !== -1) {
+            const block = text.substring(s3 + iStartMarker.length, e3);
+            const assignIdx = block.indexOf('=');
+            dataStr3 = block.substring(assignIdx + 1).trim();
+            if (dataStr3.endsWith(';')) dataStr3 = dataStr3.slice(0, -1);
+          }
+
+          if (!confirm(`불러온 파일에서 ${imported1.length}개 추진절차 단계를 복원하시겠습니까?`)) return;
+          
+          handbookData = imported1;
+          saveState();
+          renderTable();
+          
+          if (dataStr2) {
+            try {
+              const imported2 = JSON.parse(dataStr2);
+              if (Array.isArray(imported2)) {
+                lawDatabase = imported2;
+                saveLawState();
+                renderLawSidebar();
+                renderLawArticles(selectedLawName);
+              }
+            } catch(err) {
+              console.warn('법조문 데이터 복원 실패:', err.message);
+            }
+          }
+
+          if (dataStr3) {
+            try {
+              const imported3 = JSON.parse(dataStr3);
+              if (imported3 && typeof imported3 === 'object') {
+                infoData = imported3;
+                saveInfoState();
+                if (window.renderInfoSidebar) {
+                  renderInfoSidebar();
+                  renderInfoDetail();
+                }
+              }
+            } catch(err) {
+              console.warn('사업소개 데이터 복원 실패:', err.message);
+            }
+          }
+
+          alert(`✓ 데이터 복원이 모두 완료되었습니다.`);
+
+        } else {
+          throw new Error('지원하지 않는 파일 형식입니다. (.html 또는 .json)');
+        }
+
+      } catch(err) {
+        alert('불러오기 실패: ' + err.message);
+      }
+      input.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  };
+
+  // 기본값 초기화 기능 노출 (테스트 및 초기화 편의성)
+  window.resetHandbookToDefault = function() {
+    if (!confirm("주의!\n\n현재 수정한 모든 추진절차 및 법조문 데이터를 지우고 오리지널 데이터로 초기화하시겠습니까?")) return;
+    
+    // Reset custom title and description
+    localStorage.removeItem('ncc_handbook_title');
+    localStorage.removeItem('ncc_handbook_desc');
+    document.getElementById('handbook-title').innerText = "통합 개발사업 추진 절차";
+    document.getElementById('handbook-description').innerText = "BCDA 합작투자(JV) 방식을 적용한 필리핀 뉴클락 도시개발사업의 국내외 추진 절차입니다. 국내 기조실/본사 내부 의사결정과 필리핀 현지 인허가·법규를 종합 수록하여, 실무진의 가독성을 극대화한 Apple 스타일의 핸드북입니다.";
+
+    // Reset custom info title, description and data
+    localStorage.removeItem('ncc_info_title');
+    localStorage.removeItem('ncc_info_description');
+    localStorage.removeItem('ncc_info_data_v1');
+    document.getElementById('info-title').innerText = "필리핀 뉴클락시티 스마트그린 도시개발사업";
+    document.getElementById('info-description').innerText = "필리핀의 천혜 자연환경에 K-water의 수자원 기술 노하우를 접목하고, 첨단 산업(AI/지식산업) 및 선진 의료 허브를 구축하여 직주락(Live-Play-Work)의 가치를 실현하는 물순환 친환경 도시개발 계획 개요입니다.";
+    
+    infoData = JSON.parse(JSON.stringify(defaultInfoData));
+    saveInfoState();
+    activeInfoKey = "concept";
+    renderInfoSidebar();
+    renderInfoDetail();
+
+    // Reset custom law title and description
+    localStorage.removeItem('ncc_law_title');
+    localStorage.removeItem('ncc_law_desc');
+    document.getElementById('law-title').innerText = "법령·규정 조문집";
+    document.getElementById('law-description').innerText = "뉴클락시티 도시개발사업 추진 절차와 연계된 K-water 사내 사규 및 국내외 법령조문의 본령 상세 내용을 조회하고 통합 검색할 수 있는 조문 라이브러리입니다.";
+
+    handbookData = JSON.parse(JSON.stringify(defaultHandbookData));
+    saveState();
+    renderTable();
+
+    lawDatabase = JSON.parse(JSON.stringify(defaultLawDatabase));
+    saveLawState();
+    selectedLawName = "해외사업업무규정";
+    renderLawSidebar();
+    renderLawArticles(selectedLawName);
+
+    alert("오리지널 추진절차 및 법조문 데이터로 복원되었습니다.");
+  };
+
+  window.showLawPopup = function(title, text) {
+    if (!text || text.trim() === '') text = '등록된 조문 내용이 없습니다.';
+    document.getElementById('law-popup-title').innerText = title;
+    document.getElementById('law-popup-body').innerText = text;
+    const modal = document.getElementById('law-popup-modal');
+    modal.style.display = 'flex';
+  };
+
+  window.closeLawPopup = function() {
+    document.getElementById('law-popup-modal').style.display = 'none';
+  };
+
+  let currentPhaseFilter = 'all';
+  let currentSearchQuery = '';
+
+  // Render initially
+  // ─── 단계구분 프리셋 칩 생성 ───
+  function buildPhaseChips(currentVal) {
+    const container = document.getElementById('phase-preset-chips');
+    if (!container) return;
+    // 현재 데이터에 존재하는 모든 phase 값 수집 (순서 유지, 중복 제거)
+    const seen = new Set();
+    const phases = [];
+    handbookData.forEach(d => { if (!seen.has(d.phase)) { seen.add(d.phase); phases.push(d.phase); } });
+
+    container.innerHTML = '';
+    phases.forEach(p => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = p;
+      chip.style.cssText = `
+        padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.12);
+        background: ${p === currentVal ? 'var(--primary)' : '#f5f5f7'};
+        color: ${p === currentVal ? '#fff' : 'var(--text-main)'};
+        font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+      `;
+      chip.onclick = () => {
+        document.getElementById('dr-phase-input').value = p;
+        buildPhaseChips(p);
+      };
+      container.appendChild(chip);
+    });
+  }
+
+  window.onload = function() {
+    // Load handbook title & description if saved
+    const savedTitle = localStorage.getItem('ncc_handbook_title');
+    const savedDesc = localStorage.getItem('ncc_handbook_desc');
+    if (savedTitle) {
+      document.getElementById('handbook-title').innerText = savedTitle;
+    }
+    if (savedDesc) {
+      document.getElementById('handbook-description').innerText = savedDesc;
+    }
+
+    // Load law title & description if saved
+    const savedLawTitle = localStorage.getItem('ncc_law_title');
+    const savedLawDesc = localStorage.getItem('ncc_law_desc');
+    if (savedLawTitle) {
+      document.getElementById('law-title').innerText = savedLawTitle;
+    }
+    if (savedLawDesc) {
+      document.getElementById('law-description').innerText = savedLawDesc;
+    }
+
+    // Load info title & description if saved
+    const savedInfoTitle = localStorage.getItem('ncc_info_title');
+    const savedInfoDesc = localStorage.getItem('ncc_info_description');
+    if (savedInfoTitle) {
+      document.getElementById('info-title').innerText = savedInfoTitle;
+    }
+    if (savedInfoDesc) {
+      document.getElementById('info-description').innerText = savedInfoDesc;
+    }
+
+    // Initialize defaults: start with 'info' view
+    renderInfoSidebar();
+    renderInfoDetail();
+    switchView('info');
+
+    renderTable();
+    initLawLibrary();
+    // 서브 헤더 배지에 복원 버튼 주입
+    const badge = document.getElementById('row-count-badge');
+    badge.style.cursor = 'pointer';
+    badge.title = '클릭 시 오리지널 데이터로 초기화';
+    badge.onclick = resetHandbookToDefault;
+  };
+
+  // ─── 필터 탭 동적 갱신 ───
+  function updateFilterSlider() {
+    const slider = document.getElementById('filter-slider');
+    const activeBtn = document.querySelector('.tab-btn.active');
+    if (slider && activeBtn) {
+      slider.style.width = activeBtn.offsetWidth + 'px';
+      slider.style.left = activeBtn.offsetLeft + 'px';
+      slider.style.height = activeBtn.offsetHeight + 'px';
+    }
+  }
+  window.updateFilterSlider = updateFilterSlider;
+  window.addEventListener('resize', () => { if (window.updateFilterSlider) window.updateFilterSlider(); });
+
+  function renderFilterTabs() {
+    const container = document.querySelector('.filter-tabs');
+    if (!container) return;
+
+    // 현재 존재하는 phase 값 수집 (순서 유지)
+    const seen = new Set();
+    const phases = [];
+    handbookData.forEach(d => { if (!seen.has(d.phase)) { seen.add(d.phase); phases.push(d.phase); } });
+
+    // 기존 탭 중 "전체 절차" 버튼만 남기고 나머지 제거
+    const allBtn = document.getElementById('tab-all');
+    container.innerHTML = '';
+    
+    // Add sliding background indicator
+    const slider = document.createElement('div');
+    slider.className = 'filter-slider';
+    slider.id = 'filter-slider';
+    container.appendChild(slider);
+    
+    container.appendChild(allBtn);
+
+    phases.forEach(p => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn' + (currentPhaseFilter === p ? ' active' : '');
+      btn.textContent = p;
+      btn.onclick = () => filterByPhase(p);
+      container.appendChild(btn);
+    });
+
+    // "전체" 탭 active 상태 관리
+    allBtn.className = 'tab-btn' + (currentPhaseFilter === 'all' ? ' active' : '');
+    
+    // Re-calculate slider position with a micro-task delay
+    setTimeout(updateFilterSlider, 0);
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('handbook-tbody');
+    tbody.innerHTML = '';
+    renderFilterTabs();
+    
+    let filtered = handbookData.filter(item => {
+      // Phase Filter
+      if (currentPhaseFilter !== 'all' && item.phase !== currentPhaseFilter) {
+        return false;
+      }
+      
+      // Search Filter
+      if (currentSearchQuery) {
+        const query = currentSearchQuery.toLowerCase();
+        const matchesSearch = 
+          item.category.toLowerCase().includes(query) ||
+          item.domTask.toLowerCase().includes(query) ||
+          item.domLaw.toLowerCase().includes(query) ||
+          (item.domLawText && item.domLawText.toLowerCase().includes(query)) ||
+          item.locTask.toLowerCase().includes(query) ||
+          item.locLaw.toLowerCase().includes(query) ||
+          (item.locLawText && item.locLawText.toLowerCase().includes(query)) ||
+          item.step.toLowerCase().includes(query);
+        return matchesSearch;
+      }
+      
+      return true;
+    });
+
+    // Update row count badge
+    document.getElementById('row-count-badge').innerText = `총 ${filtered.length}단계 표시 중 (클릭 시 데이터 초기화)`;
+
+    filtered.forEach(item => {
+      const realIdx = handbookData.findIndex(d => d.step === item.step);
+      const tr = document.createElement('tr');
+      tr.onclick = () => openDrawer(item);
+      
+      let phaseClass = 'phase-1';
+      if (item.phase === '사업개발') phaseClass = 'phase-2';
+      else if (item.phase === '의사결정') phaseClass = 'phase-3';
+      else if (item.phase === '제안·협상') phaseClass = 'phase-4';
+      else if (item.phase === '법인·재원') phaseClass = 'phase-5';
+      else if (item.phase === '토지·인허가') phaseClass = 'phase-6';
+      else if (item.phase === '시공·운영') phaseClass = 'phase-7';
+      else if (item.phase === '사업관리') phaseClass = 'phase-8';
+
+      const coreStar = item.isCore ? '<span class="star-core">★</span>' : '';
+
+      // Escape text for tooltips and script safely
+      const escapeHtml = (str) => {
+        if (!str) return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      };
+
+      const escapeQuote = (str) => {
+        if (!str) return '';
+        return str.replace(/`/g, '\\`').replace(/\$/g, '\\$').replace(/"/g, '&quot;');
+      };
+
+      // HTML-safe search query highlighter
+      const highlightText = (text, query) => {
+        if (!text) return '';
+        if (!query) return text;
+        const escapedQuery = query.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+        const regex = new RegExp(`(<[^>]+>)|(${escapedQuery})`, 'gi');
+        return text.replace(regex, (m, p1, p2) => {
+          if (p1) return p1;
+          return `<mark class="search-highlight">${p2}</mark>`;
+        });
+      };
+
+      const domLawTextEscaped = escapeHtml(item.domLawText || '등록된 조문 내용이 없습니다.');
+      const locLawTextEscaped = escapeHtml(item.locLawText || '등록된 조문 내용이 없습니다.');
+
+      const domLawClickText = escapeQuote(item.domLawText || '등록된 조문 내용이 없습니다.');
+      const locLawClickText = escapeQuote(item.locLawText || '등록된 조문 내용이 없습니다.');
+
+      tr.innerHTML = `
+        <td><span class="phase-badge ${phaseClass}">${item.phase}</span></td>
+        <td><strong>${coreStar}${highlightText(item.category, currentSearchQuery)}</strong></td>
+        <td>
+          ${item.domTask ? `
+            <ul class="bullet-list">
+              <li>${highlightText(item.domTask, currentSearchQuery)}</li>
+            </ul>
+          ` : ''}
+          ${item.domLaw ? `
+            <span class="tag-law" onclick="event.stopPropagation(); showLawPopup('${escapeQuote(item.domLaw)}', \`${domLawClickText}\`)">
+              ${highlightText(item.domLaw, currentSearchQuery)}
+              <span class="law-tooltip-box"><strong>${escapeHtml(item.domLaw)}</strong><br><br>${domLawTextEscaped}</span>
+            </span>
+          ` : ''}
+        </td>
+        <td>
+          ${item.locTask ? `
+            <ul class="bullet-list">
+              <li>${highlightText(item.locTask, currentSearchQuery)}</li>
+            </ul>
+          ` : ''}
+          ${item.locLaw ? `
+            <span class="tag-law" onclick="event.stopPropagation(); showLawPopup('${escapeQuote(item.locLaw)}', \`${locLawClickText}\`)">
+              ${highlightText(item.locLaw, currentSearchQuery)}
+              <span class="law-tooltip-box"><strong>${escapeHtml(item.locLaw)}</strong><br><br>${locLawTextEscaped}</span>
+            </span>
+          ` : ''}
+        </td>
+        <td><span class="tag-duration">${item.duration}</span></td>
+        <td onclick="event.stopPropagation();">
+          <div style="display: flex; gap: 4px; justify-content: center; align-items: center;">
+            <button onclick="event.stopPropagation(); moveRowUp(${realIdx})" title="순서 위로" style="background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); border-radius: 4px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer; transition: background 0.2s;">▲</button>
+            <button onclick="event.stopPropagation(); moveRowDown(${realIdx})" title="순서 아래로" style="background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); border-radius: 4px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer; transition: background 0.2s;">▼</button>
+          </div>
+        </td>
+      `;
+      
+      tbody.appendChild(tr);
+    });
+  }
+
+  window.filterByPhase = function(phase) {
+    currentPhaseFilter = phase;
+    renderTable();
+  };
+
+  window.handleSearch = function(val) {
+    currentSearchQuery = val;
+    renderTable();
+  };
+
+  // ─── 위치 순서 조정 기능 ───
+  window.moveRowUp = function(idx) {
+    if (idx <= 0) return;
+    const temp = handbookData[idx];
+    handbookData[idx] = handbookData[idx - 1];
+    handbookData[idx - 1] = temp;
+    saveState();
+    renderTable();
+  };
+
+  window.moveRowDown = function(idx) {
+    if (idx >= handbookData.length - 1) return;
+    const temp = handbookData[idx];
+    handbookData[idx] = handbookData[idx + 1];
+    handbookData[idx + 1] = temp;
+    saveState();
+    renderTable();
+  };
+
+  // ─── 단계 삭제 기능 ───
+  window.deleteRow = function(idx) {
+    if (!confirm(`주의!\n\n정말로 이 단계(${handbookData[idx].category})를 영구히 삭제하시겠습니까?`)) return;
+    handbookData.splice(idx, 1);
+    saveState();
+    renderTable();
+  };
+
+  // 상세 드로워 모달 내부에서의 단계 삭제 처리
+  window.deleteDrawerRow = function() {
+    const step = document.getElementById('edit-dr-step').value;
+    const idx = handbookData.findIndex(d => d.step === step);
+    if (idx === -1) return;
+
+    if (!confirm(`주의!\n\n정말로 이 단계(${handbookData[idx].category})를 영구히 삭제하시겠습니까?`)) return;
+    handbookData.splice(idx, 1);
+    saveState();
+    renderTable();
+    closeDrawer();
+  };
+
+  // ─── 단계 신규 등록 ───
+  window.addNewStep = function() {
+    let maxNum = 0;
+    handbookData.forEach(item => {
+      const match = item.step.match(/\d+/);
+      if (match) {
+        const num = parseInt(match[0]);
+        if (num > maxNum) maxNum = num;
+      }
+    });
+    const nextNum = maxNum + 1;
+    const nextStepCode = "S" + (nextNum < 10 ? "0" + nextNum : nextNum);
+
+    document.getElementById('edit-dr-step').value = "__NEW__";
+    document.getElementById('dr-step-display').innerText = "";
+    document.getElementById('dr-title').innerText = "신규 단계 추가";
+
+    document.getElementById('dr-phase-input').value = "사업발굴";
+    buildPhaseChips("사업발굴");
+    document.getElementById('dr-category-input').value = "";
+    document.getElementById('dr-dom-task-input').value = "";
+    document.getElementById('dr-dom-law-input').value = "";
+    document.getElementById('dr-dom-law-text-input').value = "";
+    document.getElementById('dr-loc-task-input').value = "";
+    document.getElementById('dr-loc-law-input').value = "";
+    document.getElementById('dr-loc-law-text-input').value = "";
+    document.getElementById('dr-duration-input').value = "1~2개월";
+    document.getElementById('dr-iscore-input').checked = false;
+
+    // 신규 추가 시에는 삭제 버튼을 비활성화/숨김 처리
+    document.getElementById('btn-drawer-delete').style.display = 'none';
+
+    document.getElementById('edit-dr-step').setAttribute('data-next-code', nextStepCode);
+
+    document.getElementById('drawer-modal').classList.add('open');
+    document.getElementById('drawer-backdrop').classList.add('open');
+  };
+
+  // ─── Drawer Modal Controller ───
+  function openDrawer(item) {
+    document.getElementById('edit-dr-step').value = item.step;
+    document.getElementById('dr-step-display').innerText = "";
+    document.getElementById('dr-title').innerText = item.category;
+    
+    document.getElementById('dr-phase-input').value = item.phase;
+    buildPhaseChips(item.phase);
+    document.getElementById('dr-category-input').value = item.category;
+    document.getElementById('dr-dom-task-input').value = item.domTask || '';
+    document.getElementById('dr-dom-law-input').value = item.domLaw || '';
+    document.getElementById('dr-dom-law-text-input').value = item.domLawText || '';
+    document.getElementById('dr-loc-task-input').value = (item.locTask || '').replace(/<br\s*\/?>/gi, '\n');
+    document.getElementById('dr-loc-law-input').value = item.locLaw || '';
+    document.getElementById('dr-loc-law-text-input').value = item.locLawText || '';
+    document.getElementById('dr-duration-input').value = item.duration || '';
+    document.getElementById('dr-iscore-input').checked = !!item.isCore;
+
+    // 기존 데이터 수정 시에는 삭제 버튼 활성화/표시
+    document.getElementById('btn-drawer-delete').style.display = 'block';
+
+    document.getElementById('drawer-modal').classList.add('open');
+    document.getElementById('drawer-backdrop').classList.add('open');
+  }
+
+  window.saveDrawerEdit = function() {
+    const step = document.getElementById('edit-dr-step').value;
+    
+    if (step === "__NEW__") {
+      const nextCode = document.getElementById('edit-dr-step').getAttribute('data-next-code');
+      const newStep = {
+        phase: document.getElementById('dr-phase-input').value.trim() || "미분류",
+        step: nextCode,
+        category: document.getElementById('dr-category-input').value || "미지정 과업",
+        domTask: document.getElementById('dr-dom-task-input').value.trim(),
+        domLaw: document.getElementById('dr-dom-law-input').value.trim(),
+        domLawText: document.getElementById('dr-dom-law-text-input').value.trim(),
+        locTask: document.getElementById('dr-loc-task-input').value.trim().replace(/\n/g, '<br>'),
+        locLaw: document.getElementById('dr-loc-law-input').value.trim(),
+        locLawText: document.getElementById('dr-loc-law-text-input').value.trim(),
+        duration: document.getElementById('dr-duration-input').value.trim() || "1개월",
+        isCore: document.getElementById('dr-iscore-input').checked
+      };
+      handbookData.push(newStep);
+    } else {
+      const item = handbookData.find(d => d.step === step);
+      if (!item) return;
+
+      item.phase = document.getElementById('dr-phase-input').value.trim() || item.phase;
+      item.category = document.getElementById('dr-category-input').value;
+      item.domTask = document.getElementById('dr-dom-task-input').value.trim();
+      item.domLaw = document.getElementById('dr-dom-law-input').value.trim();
+      item.domLawText = document.getElementById('dr-dom-law-text-input').value.trim();
+      item.locTask = document.getElementById('dr-loc-task-input').value.trim().replace(/\n/g, '<br>');
+      item.locLaw = document.getElementById('dr-loc-law-input').value.trim();
+      item.locLawText = document.getElementById('dr-loc-law-text-input').value.trim();
+      item.duration = document.getElementById('dr-duration-input').value.trim();
+      item.isCore = document.getElementById('dr-iscore-input').checked;
+    }
+
+    saveState();
+    renderTable();
+    closeDrawer();
+  };
+
+  // ─── Project Introduction (사업 소개) Logic ───
+  /* DATA_INFO_START */
+  const defaultInfoData = {
+    concept: {
+      title: "개발 컨셉",
+      subtitle: "천혜의 푸른 자연에 청량한 물길을 더한 수변거점형 스마트 도시",
+      desc: "필리핀의 기존 자연환경에 K-water만의 수자원 관리 특화 설계 노하우(K-엔지니어링)를 접목하여 쾌적한 수변 거점을 확립하고, 직·주·락·지원(Live-Play-Work-Support)의 기능 배분을 도모하는 물순환 센트럴파크 중심의 친환경 미래형 도시입니다.",
+      bullets: [
+        "How (K-엔지니어링): 수자원 특화기술 및 친환경 물순환 디자인 노하우 적용",
+        "What (직주락 기능 배분): 업무, 주거, 교육, 공원 중심형 복합 상업 공간 조성",
+        "Speciality (물순환 센트럴파크): 친환경 수변거점형 개발경험을 이식한 생태 랜드마크 공원 구축"
+      ],
+      image: "",
+      imageCaption: "Park Well CITY 기본 개발 컨셉 및 공간 구상도"
+    },
+    landuse: {
+      title: "토지이용계획 및 검토사항",
+      subtitle: "기능성과 상징성을 조화시킨 4,229,545 ㎡ 종합 공간 설계 계획",
+      desc: "기존의 경직된 토지이용 계획안의 한계를 극복하고, 현지의 자연 여건과 해외 투자 유치 시사점(두바이 메디컬 허브 등)을 종합적으로 고려하여 실현 가능성이 높은 우선사업지를 중심으로 개발 계획을 수립하였습니다.",
+      bullets: [
+        "사업구역 단계별 조정: 진행 가능성이 낮은 구역을 분리하고 1단계 고사업성 우선사업 구역에 선투자",
+        "화이트조닝(Beyond Zoning) 도입: 복합용지를 메가블록 단위로 묶어 개발 사업자의 자유로운 창의적 설계를 보장",
+        "수요맞춤형 복합 기능: 외국인 직접투자(FDI)를 유도하기 위한 선진 웰니스/메디컬 복합 용도 조기 정착",
+        "토지용도 구성비: 보호구역 34.3% / 공원·하천 15.4% / 복합용지 13.3% / 단독주택·스마트빌리지 16.3% / 의료용지 8.6% / 산업복합 5.7%"
+      ],
+      image: "",
+      imageCaption: "Park Well CITY 종합 토지이용계획도"
+    },
+    mixeduse: {
+      title: "중심복합용지",
+      subtitle: "활력과 연결의 스마트 컴팩트 코어 (Smart Compact Core) 조성",
+      desc: "기존 용도지역 구분을 철폐하는 화이트조닝(비욘드 조닝) 개념을 전면 적용하여 주거, 업무, 상업, 문화 기능이 단일 블록에 유기적으로 결합되는 컴팩트 입체 복합 도시 모델입니다.",
+      bullets: [
+        "입체적 복합화: 저층부에는 휴먼 스케일의 가로 활성 리테일/문화시설을, 중고층부에는 글로벌 MICE/오피스를 배치해 24시간 활력 도모",
+        "대중교통 모빌리티 허브: 간선급행버스(BRT) 및 트랜짓 몰(Transit Mall)을 직결하고 개인형 이동장치(PM) 인프라 통합 설계",
+        "기후대응형 스카이라인: 센트럴파크 인접부는 고도를 낮추고 도심 인접부는 높이는 스카이라인 형성 및 대형 차양 캐노피 설치"
+      ],
+      image: "",
+      imageCaption: "중심복합용지 개발 조감도 및 기후대응 가로 아케이드 예시"
+    },
+    medical: {
+      title: "의료복합용지",
+      subtitle: "필리핀 의료 선진화를 선도하는 아시아 최고의 메디컬 웰니스 허브",
+      desc: "단순히 병원들이 모여있는 단지를 넘어, 세계 수준의 선진 의료 서비스와 바이오 의학 연구 R&D, 휴양형 치유(Eco-Healing)가 원스톱으로 제공되는 아시아 의료 관광의 대표 거점입니다.",
+      bullets: [
+        "글로벌 앵커 병원 유치: 암, 심혈관, 뇌신경 등 중증질환에 특화된 세계적인 메디컬 브랜드 종합병원 및 정밀 건강검진 예방의학 센터 설립",
+        "스마트 재난대비 인프라: 국가적 재난 및 정전 상황에서도 전력, 식수, 통신망이 100% 자립 공급되는 독자적 오프그리드(Off-grid) 안전망 구축",
+        "자연친화적 치유 공간: 중앙 녹지축과 병동을 직접 연계하고 필리핀 고유 식생을 가꾸는 치유 정원 조성으로 의료관광객 체류 기간 장기화"
+      ],
+      image: "",
+      imageCaption: "글로벌 메디컬 콤플렉스 및 에코힐링 치료정원 디자인 예시"
+    },
+    industrial: {
+      title: "산업복합용지",
+      subtitle: "미래 혁신 생태계와 순환경제가 결합된 첨단산업 클러스터",
+      desc: "지식·데이터가 가치를 창출하고 글로벌 빅테크 및 IT 융합 스타트업들이 협업하는 공간으로, 필리핀과 아세안의 디지털 전환을 선도하는 국가적 AI 허브이자 혁신 자족 지구입니다.",
+      bullets: [
+        "자족형 직주근접 복합화: 청년 창업가와 연구 인력을 위한 스마트 코리빙(Co-living) 하우스, 스타트업 인큐베이터, 기업 지원 복합주거 일체화",
+        "테크 R&D 및 산·학·연·병 연계: 대형 종합병원과 연계하여 바이오텍, 제약, 헬스케어 등 미래 산업이 유기적으로 집적되는 시너지 유도",
+        "AI 특화 지식산업센터: 고성능 공용 AI 서버 및 클라우드 테스트베드 인프라를 무상 지원하여 스타트업의 신속한 론칭과 R&D 장려"
+      ],
+      image: "",
+      imageCaption: "스마트 첨단지식산업 클러스터 및 주롱 이노베이션 디스트릭트 벤치마킹 설계안"
+    },
+    smartvillage: {
+      title: "스마트에코 주거단지",
+      subtitle: "자연과 기술이 공존하는 지속가능한 미래형 제로에너지 주거단지",
+      desc: "주민들의 정주 여건 및 삶의 질을 극대화하는 동시에, 단지 전체가 소비하는 물과 자원, 에너지를 친환경적으로 자체 순환 관리하는 ZEB 기반 리빙랩 주거 용지입니다.",
+      bullets: [
+        "스펀지 시티 설계 도입: 필리핀 열대성 집중호우(우기)에 대비한 투수성 포장, 식생 체류지(Bio-swale), 단지 내 친환경 순환 수자원 관리 시스템 구축",
+        "스마트 보행 근린주구: 차량 진입을 제한한 친환경 보행·통학 전용 녹지축을 형성하고 단지 내 스마트 시큐리티 및 커뮤니티 센터 집적",
+        "에너지 프로슈머 단지: 전 세대 지붕/벽면 태양광 패널 및 소형 ESS를 기본 탑재하고, 스마트그리드를 통한 잉여 전력 개인 간 P2P 거래 지원"
+      ],
+      image: "",
+      imageCaption: "친환경 물순환 수변 주거 마을 및 스마트 에코 빌리지 조감도"
+    }
+  };
+  /* DATA_INFO_END */
+
+  let infoData = JSON.parse(localStorage.getItem('ncc_info_data_v1'));
+  if (!infoData) {
+    infoData = JSON.parse(JSON.stringify(defaultInfoData));
+    localStorage.setItem('ncc_info_data_v1', JSON.stringify(infoData));
+  } else {
+    // Migration: strip old numeric prefixes and English suffixes from titles
+    const keys = ["concept", "landuse", "mixeduse", "medical", "industrial", "smartvillage"];
+    let migrated = false;
+    keys.forEach(k => {
+      if (infoData[k] && infoData[k].title) {
+        let title = infoData[k].title;
+        let newTitle = title;
+        // Strip numeric prefixes like "1. "
+        if (/^\d+\.\s*/.test(newTitle)) {
+          newTitle = newTitle.replace(/^\d+\.\s*/, '');
+        }
+        // Strip English suffixes
+        newTitle = newTitle.replace(/\s*:\s*[A-Za-z\s]+$/, '');
+        newTitle = newTitle.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '');
+        newTitle = newTitle.trim();
+
+        if (newTitle !== title) {
+          infoData[k].title = newTitle;
+          migrated = true;
+        }
+      }
+    });
+    if (migrated) {
+      localStorage.setItem('ncc_info_data_v1', JSON.stringify(infoData));
+    }
+  }
+
+  function saveInfoState() {
+    localStorage.setItem('ncc_info_data_v1', JSON.stringify(infoData));
+  }
+  window.saveInfoState = saveInfoState;
+
+  let activeInfoKey = "concept";
+
+  function renderInfoSidebar() {
+    const sidebar = document.getElementById('info-sidebar');
+    if (!sidebar) return;
+    sidebar.innerHTML = '';
+
+    const icons = {
+      concept: `<svg viewBox="0 0 24 24"><path d="M2 22C2 22 8 20 12 16C16 12 22 2 22 2C22 2 12 8 8 12C4 16 2 22 2 22Z"></path><path d="M12 16L17 21"></path></svg>`,
+      landuse: `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>`,
+      mixeduse: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="16"></line><line x1="15" y1="22" x2="15" y2="16"></line><line x1="9" y1="16" x2="15" y2="16"></line><path d="M8 6h2v2H8V6zm6 0h2v2h-2V6zm-6 4h2v2H8v-2zm6 0h2v2h-2v-2z"></path></svg>`,
+      medical: `<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>`,
+      industrial: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path></svg>`,
+      smartvillage: `<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`
+    };
+
+    const keys = ["concept", "landuse", "mixeduse", "medical", "industrial", "smartvillage"];
+    keys.forEach(k => {
+      const data = infoData[k];
+      const btn = document.createElement('button');
+      btn.className = 'info-sidebar-btn' + (k === activeInfoKey ? ' active' : '');
+
+      const iconTile = document.createElement('div');
+      iconTile.className = 'info-icon-tile';
+      iconTile.innerHTML = icons[k] || '';
+
+      const textSpan = document.createElement('span');
+      textSpan.innerText = data.title;
+
+      btn.appendChild(iconTile);
+      btn.appendChild(textSpan);
+
+      btn.onclick = () => {
+        saveInfoEdits();
+        activeInfoKey = k;
+        renderInfoSidebar();
+        renderInfoDetail();
+      };
+      sidebar.appendChild(btn);
+    });
+  }
+  window.renderInfoSidebar = renderInfoSidebar;
+
+  function renderInfoDetail() {
+    const container = document.getElementById('info-detail-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const data = infoData[activeInfoKey];
+    if (!data) return;
+
+    // Title
+    const title = document.createElement('h3');
+    title.id = 'info-detail-title';
+    title.style.cssText = "margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--text-main); line-height:1.3;";
+    title.innerText = data.title;
+    if (isEditMode) title.contentEditable = "true";
+
+    // Subtitle
+    const sub = document.createElement('h4');
+    sub.id = 'info-detail-subtitle';
+    sub.style.cssText = "margin: 4px 0 16px 0; font-size: 1.15rem; font-weight: 600; color: var(--primary);";
+    sub.innerText = data.subtitle;
+    if (isEditMode) sub.contentEditable = "true";
+
+    // Description
+    const desc = document.createElement('p');
+    desc.id = 'info-detail-desc';
+    desc.style.cssText = "margin: 0 0 20px 0; font-size: 0.98rem; line-height: 1.7; color: #515154; white-space: pre-wrap;";
+    desc.innerText = data.desc;
+    if (isEditMode) desc.contentEditable = "true";
+
+    // Bullets Title
+    const bulletsTitle = document.createElement('div');
+    bulletsTitle.style.cssText = "font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 8px;";
+    bulletsTitle.innerText = "상세 계획 요약 및 주요 방향";
+
+    // Bullets List
+    const list = document.createElement('ul');
+    list.style.cssText = "margin: 0 0 24px 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.65; color: #515154; display: flex; flex-direction: column; gap: 8px;";
+    data.bullets.forEach((b, i) => {
+      const li = document.createElement('li');
+      li.className = 'info-detail-bullet-item';
+      li.innerText = b;
+      if (isEditMode) li.contentEditable = "true";
+      list.appendChild(li);
+    });
+
+    // Image Container
+    const imgContainer = document.createElement('div');
+    imgContainer.style.cssText = `
+      background: #f5f5f7; border-radius: 14px; padding: 24px;
+      border: 1px dashed rgba(0,0,0,0.08); text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 14px; min-height: 280px;
+    `;
+
+    if (data.image) {
+      const img = document.createElement('img');
+      img.src = data.image;
+      img.style.cssText = "max-width: 100%; max-height: 380px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); object-fit: contain;";
+      imgContainer.appendChild(img);
+    } else {
+      imgContainer.innerHTML = `
+        <svg viewBox="0 0 24 24" style="width:52px;height:52px;stroke:#86868b;stroke-width:1.2;fill:none;stroke-linecap:round;stroke-linejoin:round;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <div style="font-size:0.86rem; color:#86868b; font-weight:600;">등록된 조감도나 관련 이미지가 없습니다.</div>
+      `;
+    }
+
+    const caption = document.createElement('div');
+    caption.id = 'info-detail-caption';
+    caption.style.cssText = "font-size: 0.8rem; color: #86868b; font-style: italic; margin-top: 6px; text-align: center;";
+    caption.innerText = data.imageCaption || "이미지 캡션 설명...";
+    if (isEditMode) caption.contentEditable = "true";
+
+    // Image Upload Guide & Controller
+    const imgController = document.createElement('div');
+    imgController.style.cssText = "margin-top: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; line-height: 1.5; color: #86868b; background: #f9f9fb; border-radius: 12px; padding: 16px; border: 1px solid rgba(0,0,0,0.04);";
+    
+    const guideText = document.createElement('div');
+    guideText.innerHTML = "<strong>이미지 추가 및 오프라인 저장 안내</strong>: 본 핸드북은 인터넷이 연결되지 않은 PC에서도 완전한 독립 구동을 지원합니다. 아래 <strong>[로컬 파일 업로드]</strong> 버튼을 통해 내 컴퓨터의 이미지 파일을 선택하면, 파일 자체가 브라우저 및 저장용 HTML에 인베딩(Base64)되어 완벽한 오프라인 환경에서도 안전하게 조회할 수 있습니다. 인터넷 상에 퍼블리싱된 이미지의 링크를 직접 넣고자 하시는 경우 <strong>[외부 이미지 URL 연동]</strong>을 이용해 주십시오.";
+    imgController.appendChild(guideText);
+
+    // Edit Actions
+    const editActions = document.createElement('div');
+    editActions.className = 'edit-only';
+    editActions.style.cssText = "display: none; align-items: center; gap: 10px; margin-top: 8px;";
+
+    const uploadBtn = document.createElement('button');
+    uploadBtn.innerText = "로컬 파일 업로드";
+    uploadBtn.style.cssText = "padding: 6px 12px; border-radius: 14px; border: 1px solid var(--primary); background: var(--primary-glow); color: var(--primary); font-size: 0.78rem; font-weight: 700; cursor: pointer;";
+    uploadBtn.onclick = () => {
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(evt) {
+            data.image = evt.target.result;
+            saveInfoState();
+            renderInfoDetail();
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+      fileInput.click();
+    };
+
+    const urlBtn = document.createElement('button');
+    urlBtn.innerText = "외부 이미지 URL 연동";
+    urlBtn.style.cssText = "padding: 6px 12px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.15); background: #fff; color: var(--text-main); font-size: 0.78rem; font-weight: 700; cursor: pointer;";
+    urlBtn.onclick = () => {
+      const url = prompt("연동할 이미지의 웹 주소(URL)를 입력해주세요:", data.image || "");
+      if (url !== null) {
+        data.image = url.trim();
+        saveInfoState();
+        renderInfoDetail();
+      }
+    };
+
+    const deleteImgBtn = document.createElement('button');
+    deleteImgBtn.innerText = "이미지 제거";
+    deleteImgBtn.style.cssText = "padding: 6px 12px; border-radius: 14px; border: 1px solid rgba(255,69,58,0.3); background: #fff; color: #ff3b30; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-left: auto;";
+    deleteImgBtn.onclick = () => {
+      if (confirm("등록된 이미지를 삭제하시겠습니까?")) {
+        data.image = "";
+        saveInfoState();
+        renderInfoDetail();
+      }
+    };
+
+    editActions.appendChild(uploadBtn);
+    editActions.appendChild(urlBtn);
+    editActions.appendChild(deleteImgBtn);
+    imgController.appendChild(editActions);
+
+    // Append all elements to container
+    container.appendChild(title);
+    container.appendChild(sub);
+    container.appendChild(desc);
+    container.appendChild(bulletsTitle);
+    container.appendChild(list);
+    container.appendChild(imgContainer);
+    container.appendChild(caption);
+    container.appendChild(imgController);
+  }
+  window.renderInfoDetail = renderInfoDetail;
+
+  function saveInfoEdits() {
+    if (!activeInfoKey) return;
+    const titleEl = document.getElementById('info-detail-title');
+    const subEl = document.getElementById('info-detail-subtitle');
+    const descEl = document.getElementById('info-detail-desc');
+    const captionEl = document.getElementById('info-detail-caption');
+
+    if (titleEl) infoData[activeInfoKey].title = titleEl.innerText.trim();
+    if (subEl) infoData[activeInfoKey].subtitle = subEl.innerText.trim();
+    if (descEl) infoData[activeInfoKey].desc = descEl.innerText.trim();
+    if (captionEl) infoData[activeInfoKey].imageCaption = captionEl.innerText.trim();
+
+    const bulletEls = document.querySelectorAll('.info-detail-bullet-item');
+    if (bulletEls.length > 0) {
+      const newBullets = [];
+      bulletEls.forEach(b => {
+        newBullets.push(b.innerText.trim());
+      });
+      infoData[activeInfoKey].bullets = newBullets;
+    }
+
+    saveInfoState();
+  }
+  window.saveInfoEdits = saveInfoEdits;
+
+
+  window.closeDrawer = function() {
+    document.getElementById('drawer-modal').classList.remove('open');
+    document.getElementById('drawer-backdrop').classList.remove('open');
+  }
+
+          // ─── Legal Provisions Library (법령·규정 조문집) Logic ───
+  
+  /* DATA_LAW_START */
+  const defaultLawDatabase = [
+    {
+        "category": "internal",
+        "lawName": "해외사업업무규정",
+        "articles": [
+            {
+                "article": "제5조(정보수집)",
+                "text": "해외사업주관부서장은 해외사업의 성공적 추진을 위하여 국내·외 공관 등 유관기관, 그 밖의 다양한 경로를 통하여 사업추진 관련 정보를 수집할 수 있다.",
+                "steps": [
+                    "S01"
+                ]
+            },
+            {
+                "article": "제6조(해외사업 추진계획의 수립)",
+                "text": "① 해외사업주무부서장은 「전략경영규정」에 따른 경영목표 달성을 위하여 중장기 전략경영계획과 연계하여 해외사업 추진계획을 수립할 수 있다. <개정 2026.06.01.> ② 제1항에 따라 수립된 해외사업 추진계획은 매 2년마다 수정·보완함을 원칙으로 하며, 필요시에는 수시로 시행할 수 있다. <개정 2026.06.01.> [제목개정 2026.06.01.]",
+                "steps": [
+                    "S02"
+                ]
+            },
+            {
+                "article": "제7조(해외사업관리)",
+                "text": "① 해외사업주관부서장은 회계기준을 준수하고, 해외사업의 매출 및 수익 인식 기준에 대하여 계약회계부서장과 사전 협의를 하여야 한다. <개정 2025.11.27.>",
+                "steps": [
+                    "S31"
+                ]
+            },
+            {
+                "article": "제8조(내부의사결정 절차)",
+                "text": "① 해외사업주관부서장은 「해외사업리스크 관리기준」 제3장에 따라 해외사업 추진단계별로 리스크 관리를 하여야 한다. ② 해외사업주관부서장은 투자 사업의 경우 내부규정(「투자심사 및 총사업비 관리규정」 및 「이사회운영규정」)과 정부지침(「예비타당성조사 운용지침」 및 「공기업 및 준정부기관 예산편성지침」)에 따라 의사결정을 하여야 한다.",
+                "steps": [
+                    "S12"
+                ]
+            },
+            {
+                "article": "제9조(해외사업 수행절차 관리)",
+                "text": "① 해외사업주무부서장은 해외사업의 체계적인 수행을 위한 지식과 경험의 공유를 위하여 제2조에 따른 해외사업 유형별 주요 업무절차 및 관련 지식을 공사 해외 정보통합관리 시스템(GBMS)에 등록·관리한다. <신설 2026.06.01.> ② 해외사업주무부서장은 해외사업주관부서, 해외사업단 및 본사 관련부서에 제1항에 필요한 자료의 제공 및 작성을 요청할 수 있다. <신설 2026.06.01.> ③ 해외사업주무부서장은 제1항에 따라 등록한 수행절차를 수시로 현행화하여 적정하게 관리하여야 한다. <개정 2026.06.01.> [제목개정 2026.06.01.]",
+                "steps": []
+            },
+            {
+                "article": "제10조(공적개발원조사업)",
+                "text": "① 해외사업주관부서장은 공적개발원조사업을 수행 및 추진할 때 공사의 경영전략 및 「국제개발협력기본법」 제3조, 제4조 및 제14조를 고려하여야 한다. ② 공적개발원조사업의 시행 및 관리는 본 규정 및 「국제개발협력기본법」, 「국제개발협력기본법 시행령」에서 정한 바에 따르며, 세부적인 사항은 사장이 따로 정한다.",
+                "steps": []
+            },
+            {
+                "article": "제11조(해외사업 전문인력의 확보)",
+                "text": "① 해외사업주무부서장은 지속적인 해외사업추진을 위하여 인사부서장과 협의하여 해외사업 전문 인력군의 구성 및 관리를 위해 노력하여야 한다. ② 해외사업주무부서장은 교육부서장과 협의하여 제1항에 따른 해외사업 전문 인력군의 역량개발을 위해 노력하여야 한다. ③ 해외사업주관부서장은 제4조에 따라 해외사업의 활성화 및 효율적 추진을 위하여 현지국가 및 관련기관 등과 교류협력 사업을 시행할 수 있다. 이 경우, 인재교류 및 파견 등 인사관리에 관한 사항은 제4조에 따른 관련 부서의 장과 사전 협의하여야 한다.",
+                "steps": [
+                    "S03"
+                ]
+            },
+            {
+                "article": "제12조(직원의 해외파견)",
+                "text": "① 원활한 추진을 위해 필요한 경우 인사부서장에게 직원 파견 요청을 할 수 있다. ② 제1항에 따라 선발된 파견 직원은 「국외근무직원복무규정」 등 관련 규정을 준수하여야 한다.",
+                "steps": [
+                    "S30"
+                ]
+            },
+            {
+                "article": "제13조(해외출자회사의 설립)",
+                "text": "① 해외사업주관부서장은 해외사업 추진을 위하여 필요한 경우 출자회사관리부서장과 협의하여 해외출자회사(SPC)를 설립할 수. 있다. ② 해외사업주관부서장은 제1항에 따라 해외출자회사를 설립할 경우 「공공기관의 운영에 관한 법률」에 따라 기후에너지환경부장관 및 재정경제부장관과 사전에 협의하여야 한다. <개정 2025.12.31.> ③ 해외사업주관부서장은 해외출자회사에 대한 공사의 경영실적 평가 및 경영감사 실시를 할 수 있도록 내부규정 근거 마련 등 필요한 조치를 하여야 한다. ④ 공사와 해외출자회사간의 업무연락은 전자문서를 활용함을 원칙으로 한다. ⑤ 해외출자회사의 운영과 관련한 세부사항은 「출자회사관리규정」을 따른다.",
+                "steps": [
+                    "S14",
+                    "S22"
+                ]
+            },
+            {
+                "article": "제15조(환경사회분야 관리)",
+                "text": "① 해외사업주관부서장은 사업추진단계별 환경사회분야의 리스크 저감 및 대응을 위해 「해외사업 환경사회분야 관리 업무 기준」을 준수하여야 한다.",
+                "steps": [
+                    "S26"
+                ]
+            },
+            {
+                "article": "제15조의2(안전확보)",
+                "text": "① 공사는 국외근무직원 및 제38조에 따른 현지고용원의 안전확보 등을 위해 노력하여야 한다. ② 공사는 국외근무직원에게 해외사업 수행 국가의 안전사항 등을 주지시켜야 한다. [본조신설 2025.11.27.]",
+                "steps": [
+                    "S30"
+                ]
+            },
+            {
+                "article": "제16조(현지조사)",
+                "text": "① 해외사업주관부서장은 제5조에 따라 수집된 정보 등의 확인, 추가적인 자료입수 및 사업타당성 검토 등을 위하여 현지조사를 할 수 있다. ② 제1항의 현지조시 시 현지국가의 법률 및 현황 등에 대한 분석을 위하여 필요한 경우 현지국가의 사정에 정통한 국내 또는 현지법인 등과 동행조사를 할 수. 있다. ③ 해외사업주관부서장은 제1항의 현지조사 시 필요에 따라 관련 부서와 동행하여 조사할 수 있다.",
+                "steps": [
+                    "S02"
+                ]
+            },
+            {
+                "article": "제18조(용역 및 자문)",
+                "text": "① 해외사업주관부서장은 해외사업주무부서장, 기획예산부서장 및 계약회계부서장과 협의하여 해외사업 업무추진에 필요한 경우 용역이나 자문을 의뢰할 수 있다. <개정 2025.11.27.> ② 협약체결 전 검토 및 법률자문에 관한 사항은 「협약 및 법률자문 처리규정」에 따른다.",
+                "steps": [
+                    "S07"
+                ]
+            },
+            {
+                "article": "제19조(사업계획의 수립 및 사업전담팀의 구성)",
+                "text": "① 해외사업주관부서장은 신규 해외사업을 추진하려는 경우 사업계획을 수립하여야 한다. ② 해외사업주관부서장은 제1항의 사업계획 수립 등 신규 사업 추진을 위해 필요한 경우 해외사업주관부서 직원을 PM, 해외사업주관부서 및 관련부서 직원을 팀원으로 하는 사업전담팀을 구성하여 운영할 수 있다. ③ 해외사업주관부서장은 제1항의 사업계획 수립 시 다음 각 호의 사항을 고려하여야 한다. 1. 정부정책지원사업: 예산을 지원하는 중앙행정기관, 지자체, 기관 등과 협의하여 사업계획을 수립 2. 공적개발원조사업: 수원국의 국가협력전략, 「국제개발협력기본법」 제11조 및 제14조를 고려하여 수립",
+                "steps": [
+                    "S04"
+                ]
+            },
+            {
+                "article": "제20조(해외사업 선정위원회 심의)",
+                "text": "① 해외사업주관부서장은 제19조에 따라 수립한 사업계획에 대해 「해외사업리스크 관리기준」에 따른 해외사업 선정위원회 심의를 받아야 한다. ② 해외사업주무부서장은 제1항에 따른 해외사업 선정위원회 심의 전 사업·재무 등 검토가 필요하다고 판단되는 경우 실무반을 구성하여 사전검토를 수행하도록 할 수 있으며, 실무반 구성·운영에 관련된 세부사항은 사장이 따로 정한다. ③ 해외사업주관부서장은 공적개발원조사업을 제1항의 해외사업 선정위원회에 부의하려는 경우 「직제규정 시행세칙」 제4조의 공적개발원조사업을 총괄하는 부서장의 확인을 받은 후 부의하여야 한다. ④ 제1항의 해외사업선정위원회 심의를 통과한 후 1년이 경과한 후에도 타당성조사(Feasibility Study) 또는 공동개발협정(JDA) 체결 등 사업 착수가 되지 않은 사업을 시행하고자 하는 경우, 해외사업주관부서장은 내·외부 여건 변화를 반영하여 사업계획을 재수립하고 그 계획을 해외사업 선정위원회에 부의하여야 한다.",
+                "steps": [
+                    "S03"
+                ]
+            },
+            {
+                "article": "제21조(사업성 검토)",
+                "text": "① 해외사업주관부서장은 해외사업선정위원회 심의를 통과한 사업에 대해 추가적인 현지조사를 수행할 수 있으며 이를 통해 수집된 정보를 활용하여 사업의 타당성을 내부적으로 검토하여야 한다. 이 경우 공사가 자체적으로 시행하거나 검증하지 않은 타당성조사 및 공사비 추정액 등의 적정성을 관련 부서의 협조를 받아 재검증하여야 한다.",
+                "steps": [
+                    "S09"
+                ]
+            },
+            {
+                "article": "제22조(사업시행계획 수립)",
+                "text": "해외사업주관부서장은 제20조제1항의 심의 받은 사업의 추진을 위하여 PM 선정, 사업전담팀 구성, 사업추진절차, 컨소시엄 구성, 자문용역 시행여부 등을 포함한 사업시행계획을 수립하여야 한다.",
+                "steps": [
+                    "S10"
+                ]
+            },
+            {
+                "article": "제23조(사업의 입찰, 제안 등)",
+                "text": "① 해외사업주관부서장은 제8조의 내부 의사결정절차에 따라 사업 참여 여부가 확정되면 입찰서 또는 제안서 제출계획을 수립하고 입찰 또는 제안을 위해 필요한 서류를 준비하여야 한다. <개정 2025.11.27.>",
+                "steps": [
+                    "S17"
+                ]
+            },
+            {
+                "article": "제24조(컨소시엄의 구성)",
+                "text": "① 해외사업주관부서장은 사업실적, 기술, 재정능력, 환경사회 관리 능력 등 성공적인 사업수행을 위해 필요한 자격을 갖추고, 사업의 성격·규모 등에 적합한 파트너를 선정하기 위하여 국내·외 업체와 컨소시엄, 합작회사 등을 구성할 수 있으며, 파트너 선정을 위한 세부평가기준은 사장이 따로 정한다.",
+                "steps": [
+                    "S04"
+                ]
+            },
+            {
+                "article": "제25조(협약 및 계약의 체결)",
+                "text": "① 해외사업주관부서장은 협약 또는 계약을 체결하고자 하는 경우 계약조건 등 법률적 사항을 면밀히 검토한 후 「협약 및 법률자문 처리규정」에서 정한 바에 따라 법률부서장에게 협약 검토를 요청해야 한다. ② 해외사업주관부서장은 협상이 필요한 경우 사전에 협상항목을 정하여 협상에 임하여야 한다.",
+                "steps": [
+                    "S06",
+                    "S21"
+                ]
+            },
+            {
+                "article": "제26조(공사 및 용역 계약)",
+                "text": "② 해외사업주관부서장은 제1항의 공사 및 용역 계약을 재정경제부 「공기업·준정부기관 계약사무 규칙」 및 공사 규정에 따라 체결하여야 한다.",
+                "steps": [
+                    "S21",
+                    "S29"
+                ]
+            },
+            {
+                "article": "제27조(인허가 등)",
+                "text": "해외사업주관부서장은 현지국가의 법령이나 제도에서 정하는 바에 따라 사업 착수에 필요한 인·허가 절차 등을 거쳐야 한다.",
+                "steps": [
+                    "S28"
+                ]
+            },
+            {
+                "article": "제29조의2(재무성과 분석)",
+                "text": "① 해외사업주무부서장은 해외출자회사로부터 자료를 취합하여 분기별로 재무성과 분석을 실시하여야 한다. [본조신설 2025.11.27.]",
+                "steps": [
+                    "S33"
+                ]
+            },
+            {
+                "article": "제30조(사업관리위원회 보고)",
+                "text": "수행 중인 모든 해외사업의 현황 및 현안 점검을 위해 해외사업관리위원회에 정기적으로 보고하여야 한다.",
+                "steps": [
+                    "S32"
+                ]
+            },
+            {
+                "article": "제31조(해외사업의 보고)",
+                "text": "① 해외사업주관부서장은 「해외건설촉진법」 제13조 및 같은 법 시행령 제17조에 따라 수주활동 및 시공 상황에 대하여 국토교통부장관에게 보고하여야 한다. ② 해외직접투자에 대하여 지정외국환은행의 장, 한국은행의 장, 재정경제부장관 등에게 보고하여야 하며, 신고의 대상과 내용은 「외국환거래법」 및 같은 법 시행령에 따른다. <개정 2025.12.31.>",
+                "steps": []
+            },
+            {
+                "article": "제38조(현지고용인의 채용)",
+                "text": "사업단장은 해외사업주무부서장의 승인을 받아 현지고용인을 채용할 수 있으며, 복무관리는 현지 법령을 고려하여 사장이 따로 정한다.",
+                "steps": [
+                    "S30"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "internal",
+        "lawName": "투자심사 및 총사업비관리에 관한 규정",
+        "articles": [
+            {
+                "article": "제3조(심사대상)",
+                "text": "① 투자심사의 대상 사업은 다음 각 호와 같다. 1. 총사업비가 50억원 이상이며 자체 재원 부담금액이 30억원 이상인 투자사업 <개정 2025.12.31.>",
+                "steps": [
+                    "S05"
+                ]
+            },
+            {
+                "article": "제4조(심사의 종류)",
+                "text": "심사의 종류는 다음 각 호와 같다. 1. 예비심사: 「건설기술진흥법 시행령」 제68조에 따른 기본구상 또는 이에 준하는 사업추진방침 수립 이후부터 본심사 전까지 사업의 타당성 검증 및 구체화 등을 위해 필요한 모든 업무 및 비용 지출(설계용역 등)에 대한 심사 <개정 2025.12.31.> 2. 본심사: 사업착수 여부 심사",
+                "steps": [
+                    "S05"
+                ]
+            },
+            {
+                "article": "제5조(심사요청)",
+                "text": "② 예비심사는 「건설기술진흥법 시행령」 제68조에 따른 기본구상 또는 이에 준하는 사업추진방침 수립 직후에 실시하는 것을 원칙으로 하되, 해외사업은 「해외사업업무규정」 제3장의 절차가 재무적 부담, 책임을 수반할 경우 「해외사업리스크관리기준」 제19조제6항 각 호의 단계 전에 실시하여야 한다. 다만, 해당 단계 전 사업 관련 재무적 부담 또는 책임이 있는 협약을 체결하려는 경우 체결 이전에 실시하여야 한다. <개정 2025.12.31.>\n\n⑤ 본심사는 예비심사 후 다음 각 호에서 정한 바에 따라 실시한다. 9. 해외사업 : 「해외사업리스크관리기준」 제25조제2호의 단계 전",
+                "steps": [
+                    "S05",
+                    "S12"
+                ]
+            },
+            {
+                "article": "제5조의2(심사요청 전 사전검토)",
+                "text": "① 사업부서의 장은 다음 각 호의 사항에 대하여 소관부서의 장에게 검토를 받은 후 심사를 요청하여야 한다. 1. 「협약 및 법률자문 처리규정」 제10조에 따른 당해 사업에 대한 법률검토 : 법률부서 2. 재산권 처리방안 3. 갈등관리 필요성 4. 시설 진단 등 기술적 타당성 5. 설계 적정성 6. 투자계획, 재무구조 등을 포함한 중장기 재무 영향 7. 신규사업 인력확보계획 (본심사에 한함)",
+                "steps": [
+                    "S11"
+                ]
+            },
+            {
+                "article": "제21조(사업성 관리)",
+                "text": "② 총사업비 300억원 이상인 수익사업은 총사업비의 30퍼센트가 투입된 시점, 60퍼센트가 투입된 시점, 준공 시점에 사업 중간평가를 실시하여야 한다.\n\n③ 중간평가 결과 투자심사 대비 사업성(IRR)이 최초 1퍼센트포인트 이상 하락 및 1퍼센트포인트 이상 추가 하락 시 또는 공사 현금유입액이 100억원 이상 감소 예상 시 보완대책을 마련하여 심사부서장에게 제출해야 한다.",
+                "steps": [
+                    "S32",
+                    "S33"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "internal",
+        "lawName": "협약 및 법률자문 처리규정",
+        "articles": [
+            {
+                "article": "제5조(협약검토)",
+                "text": "① 의뢰부서장은 외부기관과 협약을 체결하려는 경우에는 법률부서장과 미리 협의 후 협약체결 방침결정 예정일 14일 전까지 법무통합정보시스템을 통해 법률부서장에게 협약검토를 요청하여야 한다. <개정 2025.12.22.>",
+                "steps": [
+                    "S06",
+                    "S21"
+                ]
+            },
+            {
+                "article": "제9조(사외 법률자문 계약의 체결 등)",
+                "text": "① 사외전문가에게 법률자문을 의뢰할 경우 자문료는 건당 300만원(부가가치세 별도) 이하로 정하여야 한다. ② 다음 각 호의 중요 사외 법률자문은 지명경쟁의 방법으로 자문계약을 체결하여야 한다. 1. 자문료가 2천만원(부가가치세 제외)을 초과할 것으로 추정되는 법률자문 <개정 2024.08.12.>",
+                "steps": [
+                    "S07"
+                ]
+            },
+            {
+                "article": "제10조(투자심사 부의안건에 대한 법률검토)",
+                "text": "① 「투자심사 및 총사업비관리에 관한 규정」 제5조의2 제1항에 따라 투자심사 전 실시하는 법률검토는 제8조의 법률자문에 준하여 처리한다.",
+                "steps": [
+                    "S11"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "internal",
+        "lawName": "투자및자금업무심의위원회 운영지침",
+        "articles": [
+            {
+                "article": "제2조(기능)",
+                "text": "① 위원회는 다음 각 호의 사항을 심의한다. 2. 해외투자 또는 외자유치 규모가 원화 100억원 이상 또는 외화 1천만불 이상 사업",
+                "steps": [
+                    "S13"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "domestic",
+        "lawName": "국가재정법",
+        "articles": [
+            {
+                "article": "제38조(예비타당성조사)",
+                "text": "기획예산처장관은 총사업비가 500억원 이상이고 국가의 재정지원 규모가 300억원 이상인 신규사업에 대하여 예비타당성조사를 실시한다. (KDI 예타 대상 기준: 총사업비 2,000억원 및 재정부담 1,000억원 이상 공공기관 사업)",
+                "steps": [
+                    "S08"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "domestic",
+        "lawName": "공공기관의 운영에 관한 법률",
+        "articles": [
+            {
+                "article": "제40조(예산의 편성) 및 시행령 제27조의2 / 제29조의2",
+                "text": "[공운법 시행령 제27조의2(출자 및 출연 등)]\n공기업·준정부기관이 다른 법인에 출자하거나 출연하고자 하는 경우에는 이사회의 의결을 거쳐 주무기관의 장(기후에너지환경부)의 승인을 받아야 한다.\n\n[공운법 시행령 제29조의2(자본출자에 관한 사전협의)]\n공기업·준정부기관이 자본출자(출자회사 설립·지분인수 포함)를 하려는 경우에는 해당 출자 전에 주무기관의 장(기후에너지환경부) 및 재정경제부장관과 미리 협의하여야 한다.",
+                "steps": [
+                    "S14",
+                    "S16"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "domestic",
+        "lawName": "외국환거래법",
+        "articles": [
+            {
+                "article": "제18조(자본거래의 신고 등)",
+                "text": "① 자본거래를 하려는 자는 대통령령으로 정하는 바에 따라 재정경제부장관에게 신고하여야 한다. ② 해외직접투자는 지정외국환은행의 장에게 신고하며, 일정 금액 이상은 한국은행에 신고한다. 회계연도 종료 후 5개월 이내 사후보고 의무가 있다.",
+                "steps": [
+                    "S24"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "domestic",
+        "lawName": "한국무역보험법",
+        "articles": [
+            {
+                "article": "제34조(해외투자보험)",
+                "text": "공사 또는 SPC가 출자한 해외투자자금에 대해 수용, 전쟁, 송금제한 등의 비상위험으로 발생하는 손실을 보상한다.",
+                "steps": [
+                    "S23"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "domestic",
+        "lawName": "해외건설촉진법",
+        "articles": [
+            {
+                "article": "제13조 및 제21조(신고 및 보고)",
+                "text": "[해외건설촉진법 제21조(신고 등)]\n해외건설업자가 외국인과 합작하여 현지법인을 설립하는 경우 국토교통부장관에게 신고하여야 한다. (계약체결 후 30일 이내 수주신고)\n\n[해외건설촉진법 제13조 및 시행령 제17조]\n수주활동 및 시공 상황에 대해 국토교통부장관에게 보고해야 한다. 수주신고는 계약체결 후 30일 이내, 시공보고는 매 반기 종료 후 30일 이내에 실시한다.",
+                "steps": [
+                    "S23",
+                    "S31"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "BCDA Charter (RA 7227)",
+        "articles": [
+            {
+                "article": "Sec. 4 / Sec. 15 / Sec. 16",
+                "text": "Sec.4 BCDA는 Clark·Subic 등 구 미군기지 부지를 개발·관리한다.\n\nSec.15 BCDA는 JV·BOT·임차 등으로 민간과 협약할 수 있다.\n\nSec.16 토지 임차기간은 50년을 초과할 수 없으며 25년의 범위에서 1회 갱신할 수 있다. (외국인 토지소유 금지 대응)",
+                "steps": [
+                    "S06",
+                    "S25"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "PPP Code (RA 11966)",
+        "articles": [
+            {
+                "article": "Sec. 4 / Sec. 11 (Unsolicited Proposal)",
+                "text": "[RA 11966 PPP Code]\n구 BOT법(RA 7718)을 전면 대체하며, 민간제안 사업의 적격성 심사 및 원제안자 지위(OPS) 부여 기준을 규정한다. (2023.12.5 서명, 2023.12.23 시행, IRR 2024.4.6 발효)\n\nSec.4·Sec.11 Unsolicited Proposal은 실시기관의 공모 없이 민간이 제출하는 제안이며 종전 BOT Law의 \"신기술\" 요건이 삭제되었다. USP는 PPP센터에 제출되어 10일 내 완전성·승인기관이 판정되고 실시기관으로 이송된다. 실시기관이 수락하면 상세평가(Detailed Evaluation, 최대 90일, 기한 내 미결 시 자동승인 'deemed approved')를 거친 후 협상을 개시한다.",
+                "steps": [
+                    "S06",
+                    "S17",
+                    "S18"
+                ]
+            },
+            {
+                "article": "Sec. 10(a)(2) (상세평가 및 자동승인)",
+                "text": "[RA 11966 Sec.10(a)(2) — Detailed Evaluation]\nIf the Implementing Agency decides to continue processing an Unsolicited Proposal found to be complete, it shall complete a detailed evaluation of the Unsolicited Proposal or similar proposals, and of the qualifications of the Private Proponent/s, within ninety (90) calendar days. If the IA fails to act on the USP ninety (90) calendar days after the end of the detailed evaluation period, the Unsolicited Proposal shall be deemed approved to proceed to negotiation.\n\n▶ 전체 USP 처리 순서:\n① PPP Center 완전성 판정: 10 calendar days 이내\n② IA 상세평가(Detailed Evaluation): 최대 90 calendar days (미결 시 자동승인 'deemed approved')\n③ 협상(Negotiation): 30~150 calendar days\n④ OPS 부여(협상 타결 후): 유효기간 1년",
+                "steps": [
+                    "S18"
+                ]
+            },
+            {
+                "article": "Sec. 10(d)(3) (USP 협상 기간)",
+                "text": "[RA 11966 Sec.10(d)(3) — 협상 기간]\nThe Implementing Agency and the Private Proponent of the accepted Unsolicited Proposal shall negotiate the PTCs of the proposed PPP Project in good faith, with the assistance of the PPP Center…: Provided, That such negotiations shall conclude within a period not less than thirty (30) calendar days and not exceeding one hundred fifty (150) calendar days.\n\n▶ 핵심 해석: 최솟값 30일, 최댓값 150일. '기본값(default) 80일' 개념 없음. 협상 기간은 IA가 사업 복잡성을 고려해 30~150일 내 설정.",
+                "steps": [
+                    "S18"
+                ]
+            },
+            {
+                "article": "Sec. 7 (국가사업 승인 기준)",
+                "text": "[RA 11966 Sec.7(a)(1) — National PPP Project 승인 기준]\n(i) Those with Project Cost of Fifteen billion pesos (₱15,000,000,000) and above shall be approved by the NEDA Board, upon favorable recommendation of the NEDA Board-ICC.\n(ii) Those with Project Cost of below ₱15,000,000,000 shall be approved by the Head of Implementing Agency or its governing board.\n\n▶ 기준 금액: ₱15 billion(150억 페소) ≒ USD 2.7억 ≒ 한화 약 3,600억 원\n▶ NEDA-ICC 부의 필요 예외(₱15B 미만이어도): 타 사업과 물리적 중복, 경제적 영향, 재정지원(GAA) 수반, 기관 기여금이 총자산 50% 초과 등\n▶ IRR 근거: §24(국가사업 승인), §25(예외 기준)\n▶ 수정 전 조문 §13~15는 투자회수(수익보장) 조항으로 승인 기준과 무관",
+                "steps": [
+                    "S19"
+                ]
+            },
+            {
+                "article": "Sec. 10(e) (Swiss Challenge / 매칭권)",
+                "text": "[RA 11966 Sec.10(e) — Comparative Challenge]\nThe comparative challenge shall be conducted…within the period proposed by the IA and approved by the appropriate Approving Body…: Provided, That the period shall not be less than ninety (90) calendar days and shall not exceed one (1) year.\nUnder such mechanism, the Original Proponent shall have the right to match the proposal submitted by a challenger during the comparative challenge: Provided, That the Original Proponent shall have thirty (30) calendar days to match the said proposal.\n\n▶ 수치 정리:\n - 비교제안 공고기간: 90일~1년 (IA 설정, Approving Body 승인)\n - 매칭권(Right to Match) 행사 기간: 30일 (calendar days)\n - 승인 후 공고 시작: 7 calendar days 이내\n - 비교제안 문서 배포: 공고 후 20 calendar days 이내\n▶ 현재 핸드북 '30일 공고' 기재는 매칭권 기간과 혼동한 오기.",
+                "steps": [
+                    "S20"
+                ]
+            },
+            {
+                "article": "Sec. 16 (정부지원 협상 타이밍)",
+                "text": "[RA 11966 §16 — Government Undertakings (정부지원 패키지) — 협상 타이밍 보강]\n▶ 주요 정부지원 수단:\n ① Viability Gap Funding (VGF): 재무성 부족 사업 보조금\n ② 요구불보증(Guarantee on Demand): 정부 의무 이행 보증\n ③ 수익보장(Revenue Guarantee): 최소 수익 보증\n ④ 대출상환보증: 차입금 원리금 보증\n ⑤ PPP Risk Management Fund: 우발채무 현금 지급\n\n▶ 협상 타이밍 (절차 마일스톤 추가):\n - S21(계약체결) 이후 본격 협상 착수\n - S24(재원조달/금융종결) 전 확정 필수\n - 대주단(PF Lender)의 Bankability 심사 통과 선결조건\n - DOF(재정부) 사전 협의 필요(국가 재정 수반 시)\n\n▶ 제한: 토지수용·이주비 정부부담은 VGF에 해당하지 않음.\n※ S24 locTask 첫 항목에 'Government Undertakings 협상 타결' 추가.",
+                "steps": [
+                    "S24"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Revised Corporation Code (RA 11232)",
+        "articles": [
+            {
+                "article": "Sec. 13~24",
+                "text": "필리핀 법인 설립을 위한 정관 SEC 등록 및 최소 발기인·이사 수, 최소자본 요건 등의 면제 절차를 규정한다. 1인 법인(One Person Corporation)을 허용한다. 이사 임기는 1년이며, 임원(재무책임자, 총무)은 필리핀 거주자 또는 시민권자여야 한다. 이사 과반의 필리핀 거주 요건은 RA 11232로 폐지되었다.",
+                "steps": [
+                    "S07",
+                    "S22"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Foreign Investments Act (RA 7042 / RA 11647)",
+        "articles": [
+            {
+                "article": "DME 최소납입자본 요건 및 지분제한",
+                "text": "[RA 7042 Foreign Investments Act / RA 11647 개정]\n내수시장기업(DME)의 외국인 참여 최소납입자본은 원칙적으로 USD 200,000이나 첨단기술(DOST 인정) 또는 필리핀인 15명 이상 고용 시 USD 100,000으로 인하된다.\n\n[수도 배급망 지분 제한]\n수도배급망 및 폐수관망 시스템은 Public Utility에 해당하여 외국인 지분은 최대 40%로 제한된다. (필리핀 지분 60% 이상 필수)",
+                "steps": [
+                    "S23"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Public Service Act (RA 11659)",
+        "articles": [
+            {
+                "article": "Sec. 4d (공익사업 및 외국인 지분제한)",
+                "text": "수도배급망 및 폐수관망 시스템은 여전히 Public Utility(공공설비)로 유지되어 외국인 지분 40% 한도 규제가 엄격히 적용된다. (상수도 배급/폐수관망 외 공항, 철도 등은 외국인 지분 100% 가능하게 개정되었으나 수도 배급망은 예외로 제한 유지)",
+                "steps": [
+                    "S23",
+                    "S31"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "1987 Constitution (필리핀 공화국 헌법)",
+        "articles": [
+            {
+                "article": "Art. XII Sec. 2 / Sec. 7 / Sec. 11",
+                "text": "Sec.2 모든 공유지, 수자원 등 천연자원은 국가의 소유이며, 국가는 이를 직접 개발하거나 필리핀 국민이 60% 지분을 보유한 법인과 공동개발협정을 체결할 수 있다.\n\nSec.7 외국인은 필리핀 내 사유지를 취득할 수 없으므로 장기임대차 계약 체결을 통해서만 사용이 가능하다.\n\nSec.11 공익사업(Public Utility) 운영을 위한 프랜차이즈는 필리핀 시민 또는 필리핀 자본이 60% 이상인 법인에만 발급된다.",
+                "steps": [
+                    "S22",
+                    "S23",
+                    "S25"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Investors' Lease Act (RA 7652)",
+        "articles": [
+            {
+                "article": "외국인 투자자 토지 임차 조건",
+                "text": "외국인투자자는 산업·상업 목적으로 사유지를 최초 50년 임차하고 1회에 한해 25년 연장(최대 75년)하여 장기임차할 수 있다.",
+                "steps": [
+                    "S09",
+                    "S25"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Environmental Policy (PD 1586 / DENR DAO)",
+        "articles": [
+            {
+                "article": "PD 1586 및 DAO 2003-30",
+                "text": "[PD 1586 EIS System / DAO 2003-30]\n환경적 중대사업(ECP) 또는 중대지역(ECA)은 사업 착수 전 ECC(환경적합인증)를 취득하여야 한다. 도시개발사업은 ECP에 해당하여 EIS(환경영향보고서) 제출 및 Scoping 공청회가 필수적이다. PDR 검토 15영업일, IEE 40영업일, EIS 60영업일 소요.",
+                "steps": [
+                    "S09",
+                    "S26"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Water Code (PD 1067)",
+        "articles": [
+            {
+                "article": "Art. 13 ~ Art. 15 (수리권 취득 및 우선순위)",
+                "text": "Art.13 누구도 NWRB가 발급하는 water permit 없이는 취수할 수 없으며, 발급 시 공청회를 거친다.\n\nArt.14 용수 우선순위는 ①생활·도시용수 ②관개 ③발전 ④어업 ⑤축산 ⑥공업 ⑦기타 순이다. Art.15 수리권 허가는 갱신이 가능하다.",
+                "steps": [
+                    "S09",
+                    "S28",
+                    "S31"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "DHSUD Charter (RA 11201) / PD 957 / RA 7279",
+        "articles": [
+            {
+                "article": "마스터플랜 승인 및 분양 허가(LTS), 사회주택 의무",
+                "text": "[RA 11201 DHSUD Charter]\nDHSUD(주거도시개발부)를 통해 도시계획 마스터플랜 승인 및 분양 허가를 획득한다.\n\n[RA 7279 Sec.18]\n주거단지 개발 시 전체 주거 용지의 20%를 사회주택(Socialized Housing)으로 배정하거나 동등가액 분담금을 예치해야 한다.\n\n[PD 957 Sec.4~6]\n분양 전에 반드시 DHSUD에 사업등록 및 분양허가(LTS)를 취득해야 하며, 상하수도·전기 등 기반시설의 완공 이행을 보증하는 Performance Bond(이행보증금)를 예치해야 한다.",
+                "steps": [
+                    "S17",
+                    "S27"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "LGC (RA 7160) / Fire Code (RA 9514)",
+        "articles": [
+            {
+                "article": "건축허가 및 소방 안전",
+                "text": "[RA 7160 LGC §444 및 PD 1096 건축허가]\n모든 건축 행위 전 지방정부(LGU) 시장 또는 BCDA 원스톱샵으로부터 Building Permit(건축허가)을 취득해야 한다.\n\n[RA 9514 Fire Code]\n건물 사용승인 전에 소방서장으로부터 소방안전인증(FSIC)을 취득해야 한다.",
+                "steps": [
+                    "S28"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "Clean Water Act (RA 9275)",
+        "articles": [
+            {
+                "article": "Sec. 14 (오수배출허가)",
+                "text": "제14조 오수배출허가(Wastewater Discharge Permit) 없이 수역에 오수를 배출할 수 없으며, 환경부(DENR-EMB)가 발급한다. (처리기간 통상 30~60일 소요)",
+                "steps": [
+                    "S28"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "CDC/BCDA-PEZA MOU 2025 — NCC 경제구역 등록 관할",
+        "articles": [
+            {
+                "article": "NCC 경제구역 인센티브 관할 — CDC vs. PEZA",
+                "text": "1. 1차 관할: CDC (Clark Development Corporation, BCDA 자회사)\n - 근거: RA 7227(BCDA/CDC 설치법), NCC는 Clark CSEZ(Clark Special Economic Zone) 소재\n - 인센티브: GIE(Gross Income Earned) 5% 특별세율, 관세 면제, 수입제한 완화\n - 등록 창구: CDC 원스톱샵\n\n2. BOI 등록 (CREATE Act, RA 11534): 도시개발·인프라 사업 ITH(소득세 유예) 4~7년\n - 입지 및 SIPP 분류에 따라 기간 결정, 이후 SCIT(5%) 또는 강화공제(ED) 선택\n\n3. PEZA 등록 (RA 7916): 조건부 가능\n - 근거: BCDA-PEZA MOU(2025.04): NCC 내 경제구역 공동 촉진·등록 협력 체결\n - 적용: PEZA 산업단지로 별도 지정된 구역(예: Filinvest 288ha)에 한함\n - CDC·PEZA 이중 등록 가능 여부는 사전 CDC·BOI·PEZA 3자 협의 필요\n\n▶ 핸드북 수정: RA 7916 PEZA를 주 근거에서 '조건부 참고'로 이동, CDC(RA 7227)를 주 근거로 재배치.",
+                "steps": [
+                    "S23"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "NWRB Resolution 15-1024",
+        "articles": [
+            {
+                "article": "벌크 수도 요금 사전 승인 의무화",
+                "text": "벌크 수도 공급(BWSA) 요금 체계는 NWRB의 사전심사 및 승인을 받지 않을 경우 효력이 부인되므로 요금 조정 협정 시 반드시 사전 승인을 신청하여 취득하여야 한다. (2024.10 발효)",
+                "steps": [
+                    "S31"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "GCG 승인 (RA 10149 / NEDA JV Guidelines)",
+        "articles": [
+            {
+                "article": "RA 10149 GOCC Governance Act + NEDA 2013 JV Guidelines §7.2.a.ii",
+                "text": "§7.2.a.ii (NEDA JV 가이드라인): \"Projects which involve the formation of a JV company shall be required to secure approval from GCG pursuant to RA 10149.\"\n\n▶ 적용 타이밍: BCDA가 JV 법인(SPC) 설립에 참여하므로, SEC 정관 등기 전 GCG endorsement 선행 필수.\n▶ 처리 순서: BCDA Board JV 파트너 선정 승인 → GCG endorsement → NEDA/상위기관 승인(S19) → 계약 체결(S21) → SEC 등기(S22)\n▶ 예상 소요: GCG 처리 통상 30~60일+\n▶ BCDA 자체 JV 가이드라인: NEDA JV 가이드라인 면제 대상이나, GCG 승인 요건(RA 10149)은 별도 적용됨.\n※ S22에서 이 내용 삭제. S19 locTask에 'BCDA Board 승인 + GCG endorsement' 추가.",
+                "steps": [
+                    "S19",
+                    "S22"
+                ]
+            }
+        ]
+    },
+    {
+        "category": "local",
+        "lawName": "DOLE DO 248-2025 (외국인 고용 AEP 개정)",
+        "articles": [
+            {
+                "article": "DOLE Department Order No. 248, Series of 2025",
+                "text": "발효일: 2025년 2월 10일 (서명: 2025.01.21, 공보 게재 후 15일 경과)\n\n▶ 주요 개정 내용:\n① LMT(Labor Market Test, 노동시장 테스트) 간소화\n - 신문 1회 통합 게재 + PhilJobNet + PESO 3채널 동시 공고\n - 공고 유효기간: 최대 45일\n\n② ENT(Economic Needs Test, 경제필요성 테스트) 신규 도입\n - 적용 대상: 정부 인센티브 수혜 기업, 전략산업·우선투자 분야, 공공서비스 사업체\n - DOLE-RO가 고용 필요성·경제적 기여 여부를 평가\n\n③ UTP(Understudy Training Program) 및 SDP(Skills Development Program) 강화\n - 인센티브 수혜·전략산업 고용주는 필리핀인 후계자 육성 계획 제출 의무\n\n④ AEP 신청 기한: 고용계약 체결일로부터 15 calendar days 이내\n⑤ AEP 결과 통보: 수수료 납부 후 15 working days 이내\n\n▶ 핸드북 수정: '일반관리직 제한' 표현 삭제, 위 ①~③ 내용으로 대체.",
+                "steps": [
+                    "S29"
+                ]
+            }
+        ]
+    }
+];
+  /* DATA_LAW_END */
+
+  let lawDatabase = JSON.parse(localStorage.getItem('ncc_law_database_v1'));
+  if (!lawDatabase || lawDatabase.length === 0) {
+    lawDatabase = JSON.parse(JSON.stringify(defaultLawDatabase));
+    localStorage.setItem('ncc_law_database_v1', JSON.stringify(lawDatabase));
+  }
+
+  function saveLawState() {
+    localStorage.setItem('ncc_law_database_v1', JSON.stringify(lawDatabase));
+  }
+  window.saveLawState = saveLawState;
+
+  let selectedLawName = "해외사업업무규정";
+  let currentLawSearchQuery = "";
+
+  // ─── Edit Mode State ───
+  let isEditMode = false;
+  window.toggleEditMode = function() {
+    isEditMode = !isEditMode;
+    const body = document.body;
+    const btn = document.getElementById('toggle-edit-mode-btn');
+    const titleEl = document.getElementById('handbook-title');
+    const descEl = document.getElementById('handbook-description');
+    const lawTitleEl = document.getElementById('law-title');
+    const lawDescEl = document.getElementById('law-description');
+    const infoTitleEl = document.getElementById('info-title');
+    const infoDescEl = document.getElementById('info-description');
+
+    if (isEditMode) {
+      body.classList.add('edit-mode-active');
+      btn.style.background = 'rgba(0,102,204,0.08)';
+      btn.style.color = 'var(--primary)';
+      btn.style.borderColor = 'rgba(0,102,204,0.2)';
+      btn.querySelector('span').innerText = '편집 완료';
+      
+      if (titleEl) titleEl.contentEditable = "true";
+      if (descEl) descEl.contentEditable = "true";
+      if (lawTitleEl) lawTitleEl.contentEditable = "true";
+      if (lawDescEl) lawDescEl.contentEditable = "true";
+      if (infoTitleEl) infoTitleEl.contentEditable = "true";
+      if (infoDescEl) infoDescEl.contentEditable = "true";
+    } else {
+      body.classList.remove('edit-mode-active');
+      btn.style.background = '#fff';
+      btn.style.color = '#515154';
+      btn.style.borderColor = 'rgba(0,0,0,0.1)';
+      btn.querySelector('span').innerText = '편집 활성화';
+      
+      if (titleEl) titleEl.contentEditable = "false";
+      if (descEl) descEl.contentEditable = "false";
+      if (lawTitleEl) lawTitleEl.contentEditable = "false";
+      if (lawDescEl) lawDescEl.contentEditable = "false";
+      if (infoTitleEl) infoTitleEl.contentEditable = "false";
+      if (infoDescEl) infoDescEl.contentEditable = "false";
+      
+      saveState();
+    }
+  };
+
+  function switchView(viewName) {
+    const views = document.querySelectorAll('.main-view');
+    views.forEach(v => v.classList.remove('active'));
+
+    const links = document.querySelectorAll('.sub-nav-link');
+    links.forEach(l => l.classList.remove('active'));
+
+    if (viewName === 'info') {
+      document.getElementById('view-info').classList.add('active');
+      document.getElementById('nav-btn-info').classList.add('active');
+    } else if (viewName === 'procedure') {
+      document.getElementById('view-procedure').classList.add('active');
+      document.getElementById('nav-btn-procedure').classList.add('active');
+    } else if (viewName === 'law') {
+      document.getElementById('view-law-library').classList.add('active');
+      document.getElementById('nav-btn-law').classList.add('active');
+      initLawLibrary();
+    }
+  }
+  window.switchView = switchView;
+
+  function initLawLibrary() {
+    renderLawSidebar();
+    renderLawArticles(selectedLawName);
+  }
+  window.initLawLibrary = initLawLibrary;
+
+  function renderLawSidebar() {
+    const internalDiv = document.getElementById('law-sidebar-internal');
+    const domesticDiv = document.getElementById('law-sidebar-domestic');
+    const localDiv = document.getElementById('law-sidebar-local');
+
+    internalDiv.innerHTML = '';
+    domesticDiv.innerHTML = '';
+    localDiv.innerHTML = '';
+
+    const categories = {
+      internal: internalDiv,
+      domestic: domesticDiv,
+      local: localDiv
+    };
+
+    lawDatabase.forEach(law => {
+      const wrapper = document.createElement('div');
+      wrapper.style.display = 'flex';
+      wrapper.style.alignItems = 'center';
+      wrapper.style.justifyContent = 'space-between';
+      wrapper.style.borderRadius = '8px';
+      wrapper.style.marginBottom = '2px';
+      wrapper.style.transition = 'all 0.2s ease';
+      wrapper.style.background = law.lawName === selectedLawName ? 'var(--primary-glow)' : 'transparent';
+
+      const btn = document.createElement('button');
+      btn.style.flex = '1';
+      btn.style.textAlign = 'left';
+      btn.style.border = 'none';
+      btn.style.padding = '8px 12px';
+      btn.style.background = 'transparent';
+      btn.style.borderRadius = '8px 0 0 8px';
+      btn.style.fontWeight = law.lawName === selectedLawName ? '600' : '500';
+      btn.style.color = law.lawName === selectedLawName ? 'var(--primary)' : 'var(--text-main)';
+      btn.style.cursor = 'pointer';
+      
+      // Prevent two-line wrapping and adjust spacing dynamically
+      btn.style.whiteSpace = 'nowrap';
+      btn.style.overflow = 'hidden';
+      btn.style.textOverflow = 'ellipsis';
+      btn.title = law.lawName;
+
+      const nameLength = law.lawName.length;
+      if (nameLength > 18) {
+        btn.style.fontSize = '0.8rem';
+        btn.style.letterSpacing = '-0.03em';
+      } else if (nameLength > 14) {
+        btn.style.fontSize = '0.82rem';
+        btn.style.letterSpacing = '-0.015em';
+      } else {
+        btn.style.fontSize = '0.84rem';
+        btn.style.letterSpacing = '-0.01em';
+      }
+
+      btn.innerText = law.lawName;
+      btn.onclick = () => {
+        selectedLawName = law.lawName;
+        renderLawSidebar();
+        renderLawArticles(law.lawName);
+      };
+
+      const actionContainer = document.createElement('div');
+      actionContainer.classList.add('edit-only');
+      actionContainer.style.display = 'none';
+      actionContainer.style.alignItems = 'center';
+      actionContainer.style.gap = '8px';
+      actionContainer.style.paddingRight = '12px';
+
+      const editBtn = document.createElement('button');
+      editBtn.innerText = '수정';
+      editBtn.title = '법령명 수정';
+      editBtn.style.border = 'none';
+      editBtn.style.background = 'transparent';
+      editBtn.style.cursor = 'pointer';
+      editBtn.style.fontSize = '0.72rem';
+      editBtn.style.fontWeight = '600';
+      editBtn.style.color = 'var(--primary)';
+      editBtn.style.padding = '2px 4px';
+      editBtn.onclick = (e) => {
+        e.stopPropagation();
+        openEditLawModal(law);
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.innerText = '삭제';
+      delBtn.title = '법령 삭제';
+      delBtn.style.border = 'none';
+      delBtn.style.background = 'transparent';
+      delBtn.style.cursor = 'pointer';
+      delBtn.style.fontSize = '0.72rem';
+      delBtn.style.fontWeight = '600';
+      delBtn.style.color = '#ff3b30';
+      delBtn.style.padding = '2px 4px';
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        deleteLaw(law);
+      };
+
+      actionContainer.appendChild(editBtn);
+      actionContainer.appendChild(delBtn);
+
+      wrapper.appendChild(btn);
+      wrapper.appendChild(actionContainer);
+
+      if (categories[law.category]) {
+        categories[law.category].appendChild(wrapper);
+      }
+    });
+  }
+
+  function renderLawArticles(lawName) {
+    const container = document.getElementById('law-articles-container');
+    const titleEl = document.getElementById('law-category-title');
+    container.innerHTML = '';
+
+    const law = lawDatabase.find(l => l.lawName === lawName);
+    if (!law) {
+      titleEl.innerText = "선택된 법령이 없습니다.";
+      return;
+    }
+
+    titleEl.innerText = law.lawName;
+
+    let filteredArticles = law.articles;
+    if (currentLawSearchQuery) {
+      const q = currentLawSearchQuery.toLowerCase();
+      filteredArticles = law.articles.filter(art => 
+        art.article.toLowerCase().includes(q) || 
+        art.text.toLowerCase().includes(q)
+      );
+    }
+
+    if (!filteredArticles || filteredArticles.length === 0) {
+      container.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">검색어와 매칭되는 조문이 없습니다.</div>`;
+      return;
+    }
+
+    filteredArticles.forEach(art => {
+      const card = document.createElement('div');
+      card.style.background = '#ffffff';
+      card.style.borderRadius = '14px';
+      card.style.padding = '18px 20px';
+      card.style.border = '1px solid rgba(0,0,0,0.06)';
+      card.style.boxShadow = '0 2px 8px rgba(0,0,0,0.02)';
+      card.style.display = 'flex';
+      card.style.flexDirection = 'column';
+      card.style.gap = '10px';
+
+      const header = document.createElement('div');
+      header.style.display = 'flex';
+      header.style.justifyContent = 'space-between';
+      header.style.alignItems = 'center';
+
+      const artTitle = document.createElement('div');
+      artTitle.style.fontWeight = '700';
+      artTitle.style.fontSize = '0.98rem';
+      artTitle.style.color = 'var(--text-main)';
+      artTitle.innerText = art.article;
+
+      const headerRight = document.createElement('div');
+      headerRight.style.display = 'flex';
+      headerRight.style.alignItems = 'center';
+      headerRight.style.gap = '16px';
+
+      const stepsBadgeContainer = document.createElement('div');
+      stepsBadgeContainer.style.display = 'flex';
+      stepsBadgeContainer.style.gap = '6px';
+
+      if (art.steps && art.steps.length > 0) {
+        art.steps.forEach(stepCode => {
+          const stepBadge = document.createElement('span');
+          stepBadge.style.fontSize = '0.75rem';
+          stepBadge.style.fontWeight = '700';
+          stepBadge.style.color = 'var(--primary)';
+          stepBadge.style.background = 'var(--primary-glow)';
+          stepBadge.style.padding = '3px 8px';
+          stepBadge.style.borderRadius = '10px';
+          stepBadge.style.cursor = 'pointer';
+          stepBadge.style.border = '1px solid rgba(0, 102, 204, 0.1)';
+          stepBadge.innerText = stepCode;
+          stepBadge.title = '클릭 시 해당 절차 단계로 이동';
+          
+          stepBadge.onclick = (e) => {
+            e.stopPropagation();
+            highlightStep(stepCode);
+          };
+
+          stepsBadgeContainer.appendChild(stepBadge);
+        });
+      }
+
+      const cardActions = document.createElement('div');
+      cardActions.classList.add('edit-only');
+      cardActions.style.display = 'none';
+      cardActions.style.gap = '10px';
+
+      const editCardBtn = document.createElement('button');
+      editCardBtn.innerText = '수정';
+      editCardBtn.title = '조문 편집';
+      editCardBtn.style.border = 'none';
+      editCardBtn.style.background = 'transparent';
+      editCardBtn.style.cursor = 'pointer';
+      editCardBtn.style.fontSize = '0.72rem';
+      editCardBtn.style.fontWeight = '600';
+      editCardBtn.style.color = 'var(--primary)';
+      editCardBtn.style.padding = '2px 4px';
+      editCardBtn.onclick = (e) => {
+        e.stopPropagation();
+        openEditArticleModal(lawName, art);
+      };
+
+      const delCardBtn = document.createElement('button');
+      delCardBtn.innerText = '삭제';
+      delCardBtn.title = '조문 삭제';
+      delCardBtn.style.border = 'none';
+      delCardBtn.style.background = 'transparent';
+      delCardBtn.style.cursor = 'pointer';
+      delCardBtn.style.fontSize = '0.72rem';
+      delCardBtn.style.fontWeight = '600';
+      delCardBtn.style.color = '#ff3b30';
+      delCardBtn.style.padding = '2px 4px';
+      delCardBtn.onclick = (e) => {
+        e.stopPropagation();
+        deleteArticle(lawName, art);
+      };
+
+      cardActions.appendChild(editCardBtn);
+      cardActions.appendChild(delCardBtn);
+
+      headerRight.appendChild(stepsBadgeContainer);
+      headerRight.appendChild(cardActions);
+
+      header.appendChild(artTitle);
+      header.appendChild(headerRight);
+
+      const body = document.createElement('div');
+      body.style.fontSize = '0.9rem';
+      body.style.lineHeight = '1.6';
+      body.style.color = '#515154';
+      body.style.whiteSpace = 'pre-wrap';
+      body.innerText = art.text;
+
+      card.appendChild(header);
+      card.appendChild(body);
+      container.appendChild(card);
+    });
+  }
+  window.renderLawArticles = renderLawArticles;
+
+  function handleLawSearch(query) {
+    currentLawSearchQuery = query;
+    renderLawArticles(selectedLawName);
+  }
+  window.handleLawSearch = handleLawSearch;
+
+  function highlightStep(stepCode) {
+    switchView('procedure');
+
+    const item = handbookData.find(d => d.step === stepCode);
+    if (!item) return;
+
+    openDrawer(item);
+
+    setTimeout(() => {
+      const rows = document.querySelectorAll('#handbook-tbody tr');
+      rows.forEach(row => {
+        if (row.innerText.includes(item.category)) {
+          row.style.background = 'rgba(0, 102, 204, 0.05)';
+          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            row.style.background = '';
+          }, 2000);
+        }
+      });
+    }, 100);
+  }
+  window.highlightStep = highlightStep;
+
+  // ─── 법령 추가/수정 모달 핸들러 ───
+  let editingLaw = null;
+
+  function openAddLawModal(category) {
+    editingLaw = null;
+    document.getElementById('law-modal-title').innerText = "법령 추가";
+    document.getElementById('law-modal-category').value = category;
+    document.getElementById('law-modal-category').disabled = false;
+    document.getElementById('law-modal-name').value = "";
+    document.getElementById('law-modal').style.display = 'flex';
+  }
+  window.openAddLawModal = openAddLawModal;
+
+  function openEditLawModal(law) {
+    editingLaw = law;
+    document.getElementById('law-modal-title').innerText = "법령명 수정";
+    document.getElementById('law-modal-category').value = law.category;
+    document.getElementById('law-modal-category').disabled = true;
+    document.getElementById('law-modal-name').value = law.lawName;
+    document.getElementById('law-modal').style.display = 'flex';
+  }
+  window.openEditLawModal = openEditLawModal;
+
+  function closeLawModal() {
+    document.getElementById('law-modal').style.display = 'none';
+  }
+  window.closeLawModal = closeLawModal;
+
+  document.getElementById('law-modal-save-btn').onclick = function() {
+    const category = document.getElementById('law-modal-category').value;
+    const name = document.getElementById('law-modal-name').value.trim();
+    if (!name) {
+      alert("법령명을 입력해주세요.");
+      return;
+    }
+
+    if (editingLaw) {
+      editingLaw.lawName = name;
+    } else {
+      const duplicate = lawDatabase.find(l => l.lawName === name);
+      if (duplicate) {
+        alert("이미 존재하는 법령명입니다.");
+        return;
+      }
+      lawDatabase.push({
+        category: category,
+        lawName: name,
+        articles: []
+      });
+      selectedLawName = name;
+    }
+
+    saveLawState();
+    renderLawSidebar();
+    renderLawArticles(selectedLawName);
+    closeLawModal();
+  };
+
+  function deleteLaw(law) {
+    if (!confirm(`정말로 이 법령(${law.lawName})과 소속된 모든 조문 내용을 삭제하시겠습니까?`)) return;
+    const idx = lawDatabase.findIndex(l => l.lawName === law.lawName);
+    if (idx !== -1) {
+      lawDatabase.splice(idx, 1);
+      if (selectedLawName === law.lawName) {
+        selectedLawName = lawDatabase.length > 0 ? lawDatabase[0].lawName : "";
+      }
+      saveLawState();
+      renderLawSidebar();
+      renderLawArticles(selectedLawName);
+    }
+  }
+  window.deleteLaw = deleteLaw;
+
+  // ─── 조문 추가/수정 모달 핸들러 ───
+  let editingArticleLawName = null;
+  let editingArticle = null;
+
+  function openAddArticleModal() {
+    if (!selectedLawName) {
+      alert("선택된 법령이 없습니다.");
+      return;
+    }
+    editingArticleLawName = selectedLawName;
+    editingArticle = null;
+    document.getElementById('article-modal-title').innerText = "조문 추가 (" + selectedLawName + ")";
+    document.getElementById('article-modal-article').value = "";
+    document.getElementById('article-modal-text').value = "";
+    document.getElementById('article-modal-steps').value = "";
+    document.getElementById('article-modal').style.display = 'flex';
+  }
+  window.openAddArticleModal = openAddArticleModal;
+
+  function openEditArticleModal(lawName, art) {
+    editingArticleLawName = lawName;
+    editingArticle = art;
+    document.getElementById('article-modal-title').innerText = "조문 수정 (" + lawName + ")";
+    document.getElementById('article-modal-article').value = art.article;
+    document.getElementById('article-modal-text').value = art.text;
+    document.getElementById('article-modal-steps').value = art.steps ? art.steps.join(", ") : "";
+    document.getElementById('article-modal').style.display = 'flex';
+  }
+  window.openEditArticleModal = openEditArticleModal;
+
+  function closeArticleModal() {
+    document.getElementById('article-modal').style.display = 'none';
+  }
+  window.closeArticleModal = closeArticleModal;
+
+  document.getElementById('article-modal-save-btn').onclick = function() {
+    const articleTitle = document.getElementById('article-modal-article').value.trim();
+    const articleText = document.getElementById('article-modal-text').value.trim();
+    const stepsRaw = document.getElementById('article-modal-steps').value.trim();
+
+    if (!articleTitle) {
+      alert("조항 제목을 입력해주세요.");
+      return;
+    }
+    if (!articleText) {
+      alert("조문 내용을 입력해주세요.");
+      return;
+    }
+
+    const stepsArray = stepsRaw ? stepsRaw.split(",").map(s => s.trim().toUpperCase()).filter(s => s) : [];
+
+    const law = lawDatabase.find(l => l.lawName === editingArticleLawName);
+    if (!law) return;
+
+    if (editingArticle) {
+      editingArticle.article = articleTitle;
+      editingArticle.text = articleText;
+      editingArticle.steps = stepsArray;
+    } else {
+      law.articles.push({
+        article: articleTitle,
+        text: articleText,
+        steps: stepsArray
+      });
+    }
+
+    saveLawState();
+    renderLawArticles(editingArticleLawName);
+    closeArticleModal();
+  };
+
+  function deleteArticle(lawName, art) {
+    if (!confirm(`정말로 이 조문(${art.article})을 삭제하시겠습니까?`)) return;
+    const law = lawDatabase.find(l => l.lawName === lawName);
+    if (!law) return;
+
+    const idx = law.articles.findIndex(a => a.article === art.article && a.text === art.text);
+    if (idx !== -1) {
+      law.articles.splice(idx, 1);
+      saveLawState();
+      renderLawArticles(lawName);
+    }
+  }
+  window.deleteArticle = deleteArticle;
+
+</script>
+</body>
+</html>
